@@ -10,7 +10,7 @@ Blank template: `templates/Preferences.txt`. Setup uploads it as the Google Doc 
 - Yes/No: accept yes, y, true, on / no, n, false, off.
 - A label that appears twice: use the last and mention it.
 - JOB SOURCES is a run of blocks, each starting `Source:` (fields in `sources-setup.md`).
-- A setting that is missing altogether (for example in a doc made by an older version) takes its default silently. The exception is the two chat-name lines: if both are missing, chats aren't named and the user is asked once (`chat-names.md`).
+- A setting that is missing altogether (for example in a doc made by an older version) takes its default silently. The exception is the two chat-name lines: if both are missing, chats aren't named and the user is asked once (`chat-names-ask.md`).
 
 ## Settings
 
@@ -46,6 +46,8 @@ Blank template: `templates/Preferences.txt`. Setup uploads it as the Google Doc 
 | Save files to Google Drive | Yes | No | Yes/No. |
 | Chat name for job searches | Job Search {date} | No | Up to 60 characters once filled in, or `Off`. Placeholder `{date}`. See `chat-names.md`. |
 | Chat name for tailored CVs | CV - {company} - {job title} | No | Up to 60 characters once filled in, or `Off`. Placeholders `{company}`, `{job title}`, `{date}`. |
+| Review open jobs every (days) | 7 | No | 1 to 90, or `Off` (no review offered after a search). See `status-review.md`. |
+| Check my emails for job updates | blank | No | Yes/No. Blank: asked at the next review (`status-review.md`). |
 | Job sources | none | At least one enabled, for a search run | See `sources-run.md`. |
 
 Out-of-range numbers are moved to the nearest allowed value and reported.

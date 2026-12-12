@@ -1,6 +1,6 @@
 ---
 name: cv-formatter
-description: Creates a tailored CV for one specific job as a Word file in the user's own CV layout. By default it's the user's full current CV with the wording tweaked to fit the role (nothing dropped, nothing invented), using only facts from their master career record. Works from a pasted advert or link, or a job from a past search ("job 2"). Use when the user says "tailor my CV for this job", "tailor my CV for job 2", "tailor my CV for job 2 from my last search", "make a CV for this role", "create a CV for this advert", or pastes a job advert or link and asks for a CV.
+description: Makes a tailored CV for one job as a Word file in the user's own layout, being their full current CV reworded for the role with nothing invented. Works from a pasted advert, a link or a job from a past search. Use for "tailor my CV for job 2", "tailor my CV for this job", "make a CV for this role", or an advert shared with a request for a CV.
 ---
 
 # CV formatter
@@ -13,7 +13,7 @@ Reference files are in the plugin's `shared/` folder, two levels up from this sk
 
 1. `shared/connector-check.md`: Google Drive and Google Sheets (and Gmail, if the file will be saved to Drive and emailed).
 2. `shared/drive-workspace.md`: find `CV History`, `Preferences`, `CV Template.docx`, `CV Template Map.json` and the log. If the layout files are missing, point the user to **job-search-setup** (CV layout).
-3. Prepare the work folder and digest ("Prepare once" in `shared/building-documents.md`). **If CV History has no current-CV markers, stop here** and follow "Current CV markers missing" in `shared/cv-history-format.md` before anything else.
+3. Prepare the work folder and digest (`shared/prepare-once.md`). **If CV History has no current-CV markers, stop here** and follow "Current CV markers missing" in `shared/cv-history-format.md` before anything else.
 
 ## 2. Get the job
 
@@ -23,7 +23,7 @@ Follow `shared/finding-the-job.md`: a pasted advert or link, or a job from a pas
 
 ## 3. Match
 
-Read `Preferences` for spelling and file settings. Build the job's fit map, including its 10 to 15 ATS key terms, and score it (`shared/scoring.md`, Stage 3). If the fit is weak (under about 55) or there's a deal-breaker, say so honestly in one or two lines, and carry on unless the user stops you. If the CV map has no `ats_checked`, add the layout note from `shared/email-format.md` to your reply.
+Read `Preferences` for spelling and file settings. Build the job's fit map, including its 10 to 15 ATS key terms, and score it (`shared/scoring.md`, Stage 3). If the fit is weak (under about 55) or there's a deal-breaker, say so honestly in one or two lines, and carry on unless the user stops you. If the CV map has no `ats_checked`, add the layout note from `shared/email-tailored.md` to your reply.
 
 ## 4. Build
 
@@ -38,7 +38,7 @@ Build in one call and fix reported issues once.
 ## 5. Deliver
 
 1. Send the Word file (and PDF, if `Create PDF copies` is Yes) to the user in chat.
-2. If `Save files to Google Drive` is Yes: save to `Applications › YYYY-MM-DD [Company] - [Job title]` (`shared/building-documents.md`, "Delivering the files"), and send a short email with the link (`shared/email-format.md`, tailored subject).
+2. If `Save files to Google Drive` is Yes: save to `Applications › YYYY-MM-DD [Company] - [Job title]` (`shared/building-documents.md`, "Delivering the files"), and send a short email with the link (`shared/email-tailored.md`).
 3. Log it (`shared/log-sheet.md`, including the check for missing headers):
    - a job from a past search: update that row's `CV file` (column M) with the link, or "In chat only"
    - a new job: add one `Shortlisted` row with Source `Manual`, the score breakdown, the ATS coverage and `Manual` in column V (Search label)
@@ -54,7 +54,7 @@ Build in one call and fix reported issues once.
 
    End with: "When you've applied, say **I've applied for job [n]** and I'll update your log." For a job not from a search, use "**I've applied for the [Company] job**". Leave this out if the cover letter follows straight away (the letter's reply says it).
 
-   Last of all, if the Preferences doc has neither chat-name line, ask the chat-names question from `shared/chat-names.md` (once per chat).
+   Last of all, if the Preferences doc has neither chat-name line, ask the chat-names question from `shared/chat-names-ask.md` (once per chat).
 
 ## Rules
 

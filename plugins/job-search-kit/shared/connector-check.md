@@ -8,8 +8,8 @@ This plugin needs a Google account with four Claude connections: **Gmail**, **Go
 | --- | --- | --- |
 | Google Drive | every skill | Search Drive for the folder `Job Search (Claude)`. Any answer, even none found, is a pass. |
 | Google Sheets | job-search, job-search-setup, cv-formatter, cover-letter-generator, job-tracker | Its read-values tool loads (`select:mcp__Google_Sheets__get_values`). |
-| Google Docs | job-search-setup, cv-data; other skills only when saving a new Preferences line (`shared/chat-names.md`) | Its edit tool loads (`select:mcp__Google_Docs__update_doc`). |
-| Gmail | job-search, job-search-setup, standalone emailing | The Gmail send tool loads (`select:mcp__Gmail__send_message`). Don't send anything as a test, except setup's test email. |
+| Google Docs | job-search-setup, cv-data; other skills only when saving a new Preferences line (`chat-names-ask.md`, `status-review.md`) | Its edit tool loads (`select:mcp__Google_Docs__update_doc`). |
+| Gmail | job-search, job-search-setup, standalone emailing; job log reviews read job-related emails only if the user allowed it (`status-review.md`) | The Gmail send tool loads (`select:mcp__Gmail__send_message`). Don't send anything as a test, except setup's test email. Load the read tools only for a review with email checks on. |
 | Each enabled **connector** source (such as Indeed) | job-search; setup when adding it | Its search tool loads. |
 | Built-in browser | only if an enabled source has Type `browser` | A built-in browser tool is present (`mcp__Claude_Browser__*` or `mcp__remote-devices__Claude_Browser__*`), or can be switched on with its enable tool. |
 
@@ -20,7 +20,7 @@ Tool names vary between sessions. If an exact name doesn't load, search for it b
 A skill can't run without the connections it needs (table above). Check them all together and, if several are missing, ask the user to connect them in one go. Help the user connect, then test again:
 
 1. Search the connector registry for the service and show the result with the suggest-connectors tool, so the user gets a **Connect** button.
-2. Say, in these words or close to them: "Click **Connect** on the card. A Google sign-in window opens: sign in and click **Allow**. This lets Claude create files in your Drive and send email from your Gmail only when you ask. Then come back here and type **done**."
+2. Say, in these words or close to them: "Click **Connect** on the card. A Google sign-in window opens: sign in and click **Allow**. This lets Claude create files in your Drive and send email from your Gmail only when you ask. Claude only reads your emails if you allow it later, to spot replies from employers. Then come back here and type **done**."
 3. If no card can be shown: "Open Claude's settings, find **Connectors**, and connect **[name]**. Then come back and type **done**."
 4. If it still fails after they say done, suggest disconnecting and reconnecting it.
 

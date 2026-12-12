@@ -1,6 +1,6 @@
 ---
 name: job-search-setup
-description: First-time setup and later changes for the job-search plugin. Connects Gmail, Google Drive, Google Sheets and Google Docs, builds the user's master career record from their CVs, captures their CV layout (with an ATS check and an ATS-safe option), records their search preferences and how jobs are scored, creates the job log, lets them choose, add, test, sign in to or remove job sites (tailored to their field), and offers a quick one-job test search. Use when the user says "set up job search", "run job-search-setup", "update my search preferences", "change my job scoring", "change my scoring", "change the weightings", "change the minimum score", "change my job sites", "add a job site", "add Reed/LinkedIn/etc.", "test my job sources", "sign in to LinkedIn for job search", "change my CV layout", "change my CV template", "check my CV for ATS", "make my CV ATS-friendly", "change my results email", "change my chat names", "add my new CV", "here's my latest CV", "update my current CV", or when job-search reports that setup is missing or incomplete.
+description: Setup and later changes for Job Search Kit. Connects Google, builds the career record from the user's CVs, captures their CV layout, and sets search preferences, scoring, job sites, chat names and job log reviews. Use for "set up job search", "run job-search-setup", "add my new CV", "here's my latest CV", "change my job scoring", "update my search preferences", "change my job sites", "add a job site", "change my CV layout", "make my CV ATS-friendly", "change my results email", "change my chat names" or "change my job log review".
 ---
 
 # Job search setup
@@ -45,6 +45,7 @@ Look for the workspace (`shared/drive-workspace.md`).
 | change my CV layout or CV template, check my CV for ATS | C (the "Change my CV layout" choices) |
 | change my results email | D, email question and test email only |
 | change my chat names | D, step 3a only |
+| change my job log review, change my email checks | D, step 3b only |
 | update my CV history: ..., add my new CV | small changes: follow the `cv-data` skill (`../cv-data/`); a whole new CV: B |
 
 Before changing an existing file, back it up (`drive-workspace.md`).
@@ -88,8 +89,9 @@ Read `shared/preferences-format.md`.
    - **Where and how**: home town, maximum commute, work patterns, most office days for hybrid, how old an advert can be. Then show the towns you'd search (home town plus the 2 to 5 main centres within the commute) and ask them to add or remove any; save additions as Extra towns.
    - **Exclusions**: companies, places, title words to avoid; whether to hide agency listings.
 2. **Search keywords**: propose 3 to 6 broad keywords from the titles and sector (for example "marketing manager", "head of marketing", "brand manager", "digital marketing") and explain in one line that broad words find more. Save what they agree.
-3. **Defaults**: show these in one message and ask "Happy with these, or change any?": up to 5 jobs per run, CVs of 2 pages (3 when justified), earlier career after 12 years, jobs hidden for 30 days once shown, Word files saved to Drive and linked in the email, no PDF copies. Mention that turning PDF copies on, or saving to Drive, makes runs slower.
-3a. **Chat names**: ask: "I can name each new chat so it's easy to find later. Job searches: **Job Search [today's date as YYYY-MM-DD]**. Tailored CVs: **CV - Example Ltd - Head of Marketing**. Happy with these?" Tappable: **Use these** / **Choose my own** / **Don't name chats**, plus Go back and Cancel. "Choose my own" works as in `shared/chat-names.md`. Save the answers as the two `Chat name for ...` lines (`Off` for "Don't name chats"). On a later change, replace those two lines; if the doc has neither (made before version 0.6.0), add the section as `shared/chat-names.md` describes.
+3. **Defaults**: show these in one message and ask "Happy with these, or change any?": up to 5 jobs per run, CVs of 2 pages (3 when justified), earlier career after 12 years, jobs hidden for 30 days once shown, Word files saved to Drive and linked in the email, no PDF copies, and an offer to review your open jobs after a search once every 7 days. Mention that turning PDF copies on, or saving to Drive, makes runs slower.
+3a. **Chat names**: ask: "I can name each new chat so it's easy to find later. Job searches: **Job Search [today's date as YYYY-MM-DD]**. Tailored CVs: **CV - Example Ltd - Head of Marketing**. Happy with these?" Tappable: **Use these** / **Choose my own** / **Don't name chats**, plus Go back and Cancel. "Choose my own" works as in `shared/chat-names-ask.md`. Save the answers as the two `Chat name for ...` lines (`Off` for "Don't name chats"). On a later change, replace those two lines; if the doc has neither (made before version 0.6.0), add the section as `shared/chat-names-ask.md` describes.
+3b. **Job log review** (only on "change my job log review"; in full setup the interval is part of the defaults in step 3 and the email question waits for the first review): ask how often to offer a review after a search (a number of days from 1 to 90, default 7, or **Don't offer**, saved as `Off`), then whether Claude may check their Gmail for employer replies during reviews (**Yes** / **No**, with the explanation in `shared/status-review.md`). Save both lines; if the doc has no `== JOB LOG REVIEW ==` section, add it as `status-review.md` ("Saving the answer") describes.
 4. **How jobs are scored**: follow "Explaining and changing the score" below.
 5. Check each answer as it comes in; confirm obvious slips ("Did you mean Guildford?", "£60,000, right?").
 6. Save the `Preferences` doc from `templates/Preferences.txt` with the answers and the sectors line. For later changes, edit only the lines affected.
@@ -97,15 +99,15 @@ Read `shared/preferences-format.md`.
 
 ### Explaining and changing the score
 
-Read "Explaining the score" in `shared/scoring.md` and use its wording, with the user's current numbers.
+Read `shared/scoring-explained.md` and use its wording, with the user's current numbers.
 
 1. Explain the four parts and what the minimum score means.
 2. Ask (tappable): **Keep these** / **Choose a ready-made weighting** / **Set my own weighting** / **Change the minimum score**, plus Go back and Cancel.
-3. **Ready-made**: offer the presets from `scoring.md`, each with its "Suits" line as the description. After choosing, ask whether to change the minimum score too.
+3. **Ready-made**: offer the presets from `scoring-explained.md`, each with its "Suits" line as the description. After choosing, ask whether to change the minimum score too.
 4. **My own**: ask for four whole numbers (experience, job title, location and working pattern, level and pay).
    - Not whole numbers, or negative: ask again.
-   - Not totalling 100: offer **Scale them to 100** (show the result, using the scaling rule in `scoring.md`) or **Re-enter them**.
-   - A part set to 0: explain it in one line (wording in `scoring.md`). For experience or job title at 0, warn that matches will be much weaker and ask them to confirm.
+   - Not totalling 100: offer **Scale them to 100** (show the result, using the scaling rule in `scoring-explained.md`) or **Re-enter them**.
+   - A part set to 0: explain it in one line (wording in `scoring-explained.md`). For experience or job title at 0, warn that matches will be much weaker and ask them to confirm.
    - Then ask whether to change the minimum score too.
 5. **Minimum score**: a whole number from 0 to 100. Say: "Lower means more jobs but weaker matches. Higher means fewer but stronger ones." Below 55: warn that many shortlisted jobs would be a stretch and ask them to confirm. Above 90: warn that very few jobs will qualify and ask them to confirm.
 6. Repeat the final values in one line ("Experience 50 · Job title 20 · Location 20 · Level and pay 10 · Minimum score 70. Save these?") and, once confirmed, save. In full setup they are written with the rest of the Preferences doc; on a later change, back up the doc once and replace the five lines (`Weight - experience fit`, `Weight - job title match`, `Weight - location and work pattern`, `Weight - seniority and salary`, `Score threshold`).
@@ -134,7 +136,7 @@ Load the built-in browser tools (and the `built-in-browser` skill, if listed) be
    - **Quick test search (one job)**: "I'll search your job sites and pick the single best match, so you can see what results look like. Then you can ask me to tailor your CV for it."
    - **Full job search now**
    - **Not now**
-4. For a test run or a full run, follow the `job-search` skill (`../job-search/`), telling it which kind of run it is. Don't change any Preferences for a test run. A search straight after setup runs in this chat, so the chat isn't named: that's fine.
+4. For a test run or a full run, follow the `job-search` skill (`../job-search/`), telling it which kind of run it is. Don't change any Preferences for a test run. A search straight after setup runs in this chat, so the chat isn't named and no job log review is offered: that's fine.
 
 ## Rules
 

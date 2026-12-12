@@ -39,9 +39,11 @@ Duplicates within a run and jobs already in the log are not written again.
 
 ## Tab `Runs` (one row per run)
 
-A Run date and time (`YYYY-MM-DD HH:MM`, the user's local time; a search's label in `Shortlisted` column V) · B Run type (Search / Test run / Manual) · C Sources attempted · D Sources failed ("name: code and reason") · E Searches made · F Jobs found per source ("Indeed 64; Reed 23") · G After duplicates removed · H Excluded by rules · I Scored · J Shortlisted · K Files folder link · L Email sent (Yes/No) · M Notes · N Last row used in Shortlisted · O Last row used in Reviewed
+A Run date and time (`YYYY-MM-DD HH:MM`, the user's local time; a search's label in `Shortlisted` column V) · B Run type (Search / Test run / Manual / Review) · C Sources attempted · D Sources failed ("name: code and reason") · E Searches made · F Jobs found per source ("Indeed 64; Reed 23") · G After duplicates removed · H Excluded by rules · I Scored · J Shortlisted · K Files folder link · L Email sent (Yes/No) · M Notes · N Last row used in Shortlisted · O Last row used in Reviewed
 
 Columns N and O let the next run read only recent rows. Every run writes them, including `Manual` runs: take the last row from the append result of this run's `Shortlisted` and `Reviewed` writes. If this run wrote no rows to a tab, copy that column from the previous `Runs` row.
+
+A `Review` row (`status-review.md`) records a job log review: A the date and time, B `Review`, M a short note, N and O copied from the previous row, everything else blank. The latest `Review` row decides when the next review is offered. "My last search" ignores `Review` and `Manual` rows (`finding-the-job.md`).
 
 ## Logs from earlier versions
 
@@ -85,5 +87,5 @@ A tailored CV or cover letter for a job not in the log (a pasted advert or link)
 
 ## Updating the Status from chat
 
-The `job-tracker` skill writes columns Q (Status) and X (Status date) of a row as two single-cell writes (never the range Q:X), and nothing else. It never adds a `Runs` row.
+The `job-tracker` skill writes columns Q (Status) and X (Status date) of a row as two single-cell writes (never the range Q:X), and nothing else. It adds a `Runs` row only for a job log review (`status-review.md`), which uses the same writes.
 

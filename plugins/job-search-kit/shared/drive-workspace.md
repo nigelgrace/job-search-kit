@@ -36,7 +36,7 @@ Keep the file IDs for the rest of the session. Don't search again.
 ## Writing
 
 - **New Google Doc**: create with text content and `text/plain`, in the folder. Drive converts it.
-- **Word, PDF, JSON**: create with base64 content, the right MIME type and conversion **disabled**. Uploading costs a lot, so upload each file once and only when needed (`building-documents.md`).
+- **Word, PDF, JSON**: create with base64 content, the right MIME type and conversion **disabled**. Uploading costs a lot, so upload each file once and only when needed (`building-documents.md`, "Delivering the files").
 - **Copying a file** (for example the letter template from the CV template): use the Drive copy tool. It costs nothing.
 - **One setting in a Doc**: a replace-all-text edit matching the whole existing line.
 - **Large change to a Doc**: back it up, create the new version with the same title, and move the old one to `Backups` renamed `[Title] (backup YYYY-MM-DD HHMM)`. Never leave two files with the same title in the main folder.

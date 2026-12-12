@@ -1,6 +1,6 @@
 ---
 name: cv-data
-description: Reads, explains and updates the user's master CV record (the "CV History" Google Doc in their Job Search (Claude) Drive folder) used by the job-search plugin. Use when the user says "update my CV history", "add this achievement to my CV", "I've started a new job", "change my job title at X", "what's in my CV history", "add a skill to my CV data", or when another job-search skill needs the user's career facts.
+description: Views and updates the user's master career record (the CV History doc) used by Job Search Kit. Use for "update my CV history", "add this achievement to my CV", "I've started a new job", "change my job title at X" or "what's in my CV history".
 ---
 
 # CV data
@@ -16,7 +16,7 @@ Reference files are in the plugin's `shared/` folder, two levels up from this sk
 
 ## Reading the record (for other skills)
 
-Other skills don't read the Doc line by line: they run `scripts/parse_cv_history.py` once (see `shared/building-documents.md`), which numbers every role and bullet and reports any date it can't read. If it reports unreadable dates, tell the user which role to fix.
+Other skills don't read the Doc line by line: they run `scripts/parse_cv_history.py` once (see `shared/prepare-once.md`), which numbers every role and bullet and reports any date it can't read. If it reports unreadable dates, tell the user which role to fix.
 
 ## Updating the record (user requests)
 

@@ -62,6 +62,7 @@ Everything is saved in a folder called **Job Search (Claude)** in your Google Dr
 | **write a cover letter for job 2** | A cover letter for that job |
 | **I've applied for job 2** | Marks it Applied in your job log (also: "I got an interview for job 2", "rejected", "offer", "not interested") |
 | **what have I applied for** | A short list of your applications, grouped by where they stand |
+| **review my job log** | Go through your open jobs and update where each one stands |
 | **tailor my CV for this job** (with the advert or a link) | A tailored CV for any other job |
 | **add my new CV** | Updates your current CV in your career record |
 | **run job-search-setup** | Set up, or change anything |
@@ -80,6 +81,7 @@ Say any of these and Claude goes straight to the right step:
 | A fact or achievement in your career record | **update my CV history: ...** |
 | Where results are emailed | **change my results email** |
 | How new chats are named | **change my chat names** |
+| How often you're offered a job log review, and whether Claude checks your emails for it | **change my job log review** |
 
 ## Keeping your usage down
 
@@ -92,6 +94,7 @@ Each search reads your preferences, career record, job sites and adverts, and ev
 - **Desktop-app sites cost more to search** than Indeed or Reed. Switch off any that rarely find you anything.
 - A smaller **Shortlist size** and **Search cap** make each search cheaper.
 - **PDF copies** and **saving to Drive** each add a little to every tailored CV. Turn off what you don't need.
+- A **job log review** with email checks adds a little to the search it follows. Skip it when you're short of allowance.
 
 New chats are named for you (you choose the names in setup, or say **change my chat names**). Only new chats are named: a chat you were already using keeps its name.
 
@@ -146,6 +149,8 @@ Open **Job Search (Claude) › Preferences** in Google Drive and edit the text a
 
 **Job Search (Claude) › Job Search Log** has three tabs:
 - **Shortlisted**: every job you were sent, with its source, score, apply link and any tailored documents you asked for. The **Status** column (Applied, Interviewing, Rejected, Offer, Not interested) records where each one stands, with the date it changed. Say **I've applied for job 2** (or got an interview, rejected, offer, not interested) and Claude updates it for you, or type it in yourself. Jobs with a status are never shown again.
+
+**Reviewing your job log.** Once a week (you can change how often in your Preferences, or say **change my job log review**), Claude offers at the end of a search to go through your open jobs: the ones with no status yet, and those you've applied for or are interviewing for. You reply in one line, for example "1 applied, 3 rejected". If you agree, Claude also checks your Gmail for replies from those employers and suggests an update for each. It never replies to them or opens links, and nothing changes until you say so. You can skip it, and you'll be asked again after your next search. Say **review my job log** to do one at any time.
 - **Reviewed**: jobs that were checked but not shortlisted, with the reason.
 - **Runs**: one line per search, showing which sites were used and how many jobs each found.
 
@@ -154,6 +159,7 @@ Open **Job Search (Claude) › Preferences** in Google Drive and edit the text a
 - The plugin contains no personal data. Your CVs, preferences and job log live only in your own Google Drive.
 - If you share this plugin with friends, none of your information goes with it.
 - Don't share your **Job Search (Claude)** folder.
+- Claude only reads your emails if you allow it during a job log review, and only to look for replies from employers in your log. Nothing from your emails is saved. Change this with **change my job log review**.
 
 ## Troubleshooting
 

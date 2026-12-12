@@ -84,5 +84,11 @@ Chat name for job searches: Job Search {date}
 Help: The name given to each new chat where you ask for a tailored CV or cover letter. {company} and {job title} come from the advert, {date} is today (YYYY-MM-DD). Write Off to leave chat names alone.
 Chat name for tailored CVs: CV - {company} - {job title}
 
+== JOB LOG REVIEW ==
+Help: How often Claude offers to go through your open jobs after a search, in days. Write Off to stop the offer (you can still say "review my job log").
+Review open jobs every (days): 7
+Help: Yes lets Claude look in your Gmail for messages from employers about the jobs in your log, and suggest a status. It never replies, opens links or changes anything without asking you. Leave blank to be asked at your first review.
+Check my emails for job updates:
+
 == JOB SOURCES ==
 Help: The job sites Claude searches for you. None are switched on until you choose them: run job-search-setup and choose "Job sites" to add, test, sign in to or remove sites. To pause a site, change its "Enabled" line to No. Please don't edit the other lines by hand.

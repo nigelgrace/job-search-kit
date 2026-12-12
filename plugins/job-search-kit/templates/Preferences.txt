@@ -1,0 +1,82 @@
+JOB SEARCH PREFERENCES
+
+How to edit this document: change only the text after each colon. Keep the label before the colon exactly as it is. Lines starting with "Help:" are guidance and are ignored. To leave something blank, delete everything after the colon. Use commas to separate items in a list. Changes apply the next time you run job-search.
+
+== ABOUT YOU ==
+Help: Where your results are sent. Must be a full email address.
+Recipient email:
+Help: Country you're searching in (for example United Kingdom, Ireland, United States).
+Country: United Kingdom
+Help: UK English or US English. Used for spelling in your CVs and cover letters.
+Spelling: UK English
+Help: Your field and the kind of roles you do. Setup works this out from your CV and checks it with you. It decides which job sites suit you.
+Sectors and role types:
+
+== WHAT YOU'RE LOOKING FOR ==
+Help: Example job titles you'd like. These guide the matching, so add variations (for example Head of Marketing, Marketing Manager, Brand Manager).
+Target job titles:
+Help: Broad search words. Job sites work best with simple words (for example marketing manager, brand manager, marketing). Setup suggests these for you.
+Search keywords:
+Help: Permanent, Contract or Both.
+Contract type: Permanent
+Help: Lowest yearly salary you'd consider for permanent roles, as a number (for example 60000).
+Minimum salary:
+Help: Lowest day rate you'd consider for contract or interim roles, as a number (for example 450). Leave blank if not looking for contracts.
+Minimum day rate:
+Help: Which working patterns you'd accept: On-site, Hybrid, Remote (list one or more).
+Work patterns: Hybrid, Remote
+Help: For hybrid roles, the most days a week you're willing to be in the office (0 to 5).
+Maximum office days per week: 3
+Help: Ignore job adverts older than this many days.
+Maximum posting age (days): 14
+
+== WHERE ==
+Help: The town or city you'd commute from.
+Home town:
+Help: Furthest you'd travel to work, in miles.
+Maximum commute (miles): 30
+Help: Optional extra towns or cities to search, even if outside your commute distance.
+Extra towns:
+
+== EXCLUSIONS ==
+Help: Companies you never want to see.
+Excluded companies:
+Help: Towns or areas you never want to work in.
+Excluded locations:
+Help: Words that rule a job out if they appear in its title (for example Trainee, Assistant, Graduate).
+Excluded title words:
+Help: Yes to hide jobs posted by recruitment agencies that don't name the employer. No to keep them (they'll be flagged).
+Exclude agency listings: No
+
+== SHORTLIST AND SCORING ==
+Help: Most jobs to shortlist per run (1 to 10). Fewer are sent if not enough are strong matches. Each one takes time to prepare, so 3 to 5 works best.
+Shortlist size: 5
+Help: Lowest score (0 to 100) a job needs to be shortlisted.
+Score threshold: 70
+Help: How the 100-point score is split. These four numbers should add up to 100. Or run job-search-setup and say "change my job scoring" to choose a ready-made option.
+Weight - experience fit: 40
+Weight - job title match: 25
+Weight - location and work pattern: 20
+Weight - seniority and salary: 15
+Help: Days to keep hiding jobs you've already been shown. Jobs you mark as applied, rejected, offer or not interested in your log are always hidden.
+Hide previously seen jobs for (days): 30
+
+== SEARCH LIMITS ==
+Help: Most searches per run. More searches find more jobs but take longer (1 to 30).
+Search cap: 12
+Help: Used instead when any of your job sources are searched through Claude's browser (1 to 60).
+Search cap with browser sources: 24
+
+== CV AND FILE SETTINGS ==
+Help: Tailored CVs are your full current CV with the wording tweaked, so they're the same length as your CV. These two settings are only used when you ask for a shorter or selective version (for example "make it 2 pages").
+CV target pages: 2
+CV maximum pages: 3
+Help: Only used for a shorter or selective CV: roles that ended more than this many years ago go into a short Earlier Career section.
+Earlier career cut-off (years): 12
+Help: Yes to also make a PDF of every tailored CV and cover letter. No is quicker: you can save any Word file as a PDF yourself.
+Create PDF copies: No
+Help: Yes saves your tailored CVs and cover letters to your Google Drive and emails you the link. No sends them only in the Claude chat.
+Save files to Google Drive: Yes
+
+== JOB SOURCES ==
+Help: The job sites Claude searches for you. None are switched on until you choose them: run job-search-setup and choose "Job sites" to add, test, sign in to or remove sites. To pause a site, change its "Enabled" line to No. Please don't edit the other lines by hand.

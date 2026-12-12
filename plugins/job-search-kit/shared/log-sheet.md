@@ -1,0 +1,78 @@
+# Job Search Log (Google Sheet)
+
+In the `Job Search (Claude)` folder, with three tabs. Row 1 holds the headers.
+
+## Tab `Shortlisted`
+
+| Col | Header | Notes |
+| --- | --- | --- |
+| A | Date found | YYYY-MM-DD |
+| B | Job title | |
+| C | Company | "Agency: [name] (employer not named)" for agency listings |
+| D | Location | |
+| E | Work pattern | On-site / Hybrid (n days) / Hybrid (days not stated) / Remote / Not stated |
+| F | Salary or rate | As advertised, or "Salary not stated" |
+| G | Contract type | Permanent / Contract / Interim / Temporary / Not stated |
+| H | Source | The source name; "Manual" for one-off requests; several joined with " + " |
+| I | Date posted | YYYY-MM-DD or "Not stated" |
+| J | Match score | 0 to 100 |
+| K | Why it fits | One sentence |
+| L | Apply link | Full address |
+| M | CV file | "Not made" when written by a search; updated to the Drive link to the Word file (or "In chat only") when the user asks for a tailored CV |
+| N | Cover letter file | As column M, for cover letters |
+| O | Emailed | Yes / No / Failed |
+| P | Job key | See below |
+| Q | Status | Left blank for the user: Applied, Interviewing, Rejected, Offer, Not interested |
+| R | Score breakdown | "Experience 34/40 · Title 25/25 · Location 14/20 · Level and pay 11/15". Add "(below threshold, test run)" when the 55-point fallback was used |
+| S | ATS coverage | Filled in when a tailored CV is made: "9/11; missing: IFRS 16, Workday", or "11/11" |
+| T | Source job ID | The source's own ID for the job where it has one (for example Indeed's job ID), so a tailored CV can fetch the full advert cheaply |
+| U | Suggested bullet order | Written by a search, from the fit map: "r1b3 'Built a Power BI board pack...' and r1b4 'Saved £120k...' to top of r1 (reporting, cost focus)", or blank when no change is suggested. A tailored CV for this job starts from it |
+
+## Tab `Reviewed` (considered but not shortlisted)
+
+A Date found · B Job title · C Company · D Location · E Source · F Date posted · G Match score (blank if not scored) · H Reason (short: "Below threshold (62)", "Excluded company", "Too many office days (4)", "Posted 21 days ago", "Not a close match on title or level", "Salary below minimum") · I Apply link · J Job key · K Score breakdown (blank if not scored)
+
+Duplicates within a run and jobs already in the log are not written again.
+
+## Tab `Runs` (one row per run)
+
+A Run date and time · B Run type (Search / Test run / Manual) · C Sources attempted · D Sources failed ("name: code and reason") · E Searches made · F Jobs found per source ("Indeed 64; Reed 23") · G After duplicates removed · H Excluded by rules · I Scored · J Shortlisted · K Files folder link · L Email sent (Yes/No) · M Notes · N Last row used in Shortlisted · O Last row used in Reviewed
+
+Columns N and O let the next run read only recent rows.
+
+## Logs from earlier versions
+
+Before the first write of a run, read row 1 of each tab (one call each, or one batch). Any header listed above that is missing at the end of a tab (`Score breakdown` in Shortlisted column R and Reviewed column K; `ATS coverage` in Shortlisted column S; `Source job ID` in Shortlisted column T; `Suggested bullet order` in Shortlisted column U; `Last row used in Shortlisted` and `Last row used in Reviewed` in Runs columns N and O) is written into row 1 first. Never move or overwrite existing columns: the user's Status entries stay where they are.
+
+## Job key
+
+`company | job title | first word of the town`, all lower case, punctuation removed, spaces collapsed: `acme group | head of fpa | birmingham`. Agency with no employer: `agency:[agency name] | ...`.
+
+Two listings are the same job when the keys match, or the company matches and the titles differ only by filler ("Senior", "UK", a reference number) in the same town.
+
+## Reading the log at the start of a run (keep it small)
+
+1. Read the `Runs` tab (it is short). Find the earliest run within `Hide previously seen jobs for (days)` and take the `Reviewed` last-row figure from the run before it: recent `Reviewed` rows start after that row.
+2. Read `Shortlisted!P2:Q` (keys and statuses, all rows) and `Shortlisted!A2:A` (dates).
+3. Read `Reviewed!J[start]:J` (recent keys only). If the row figures are missing, read `Reviewed!A2:A` and `Reviewed!J2:J`.
+
+Never read whole tabs.
+
+## Repeat-run rules
+
+- Status Applied, Interviewing, Rejected, Offer or Not interested: always skip.
+- Any other key seen within the hide period (either tab): skip.
+- Older than that: allow again (it may be a repost). If shortlisted again, add a new row.
+
+## Writing
+
+Append all rows for a tab in **one** call each: `Shortlisted!A1`, `Reviewed!A1`, `Runs!A1`. Keep `Reviewed` rows terse. If the log can't be written, carry on and say so in the chat summary.
+
+## Search rows and job numbers
+
+A search writes its `Shortlisted` rows in the same order as the email's numbering (job 1 first). Job [n] of a search is therefore the n-th row after the previous `Runs` row's "Last row used in Shortlisted" (column N), up to that search's own value. `shared/finding-the-job.md` uses this to find "job 2 from my last search".
+
+## Updating a row when documents are made later
+
+When the user asks for a tailored CV or cover letter for a job already in `Shortlisted`, update that row's column M or N (and S for a CV) with one write to those cells. Don't add a second row for the same job. Add one `Runs` row of type `Manual`.
+

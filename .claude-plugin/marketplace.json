@@ -1,0 +1,18 @@
+{
+  "name": "job-search-kit-plugins",
+  "owner": {
+    "name": "Job Search Kit"
+  },
+  "metadata": {
+    "description": "Job Search Kit: a Claude plugin that finds and shortlists jobs, and tailors your CV and cover letters without inventing anything."
+  },
+  "plugins": [
+    {
+      "name": "job-search-kit",
+      "source": "./plugins/job-search-kit",
+      "description": "Searches the job sites you choose, shortlists only strong matches and emails them to you. On request, makes a tailored CV and cover letter in your own layout. All personal data stays in your own Google Drive.",
+      "category": "productivity",
+      "keywords": ["job search", "CV", "resume", "cover letter", "career"]
+    }
+  ]
+}

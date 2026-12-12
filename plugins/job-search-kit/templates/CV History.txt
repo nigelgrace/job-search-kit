@@ -1,0 +1,54 @@
+CV HISTORY (MASTER RECORD)
+
+This is the single source of truth for your CVs and cover letters. Claude only ever uses what is written here. It never adds skills, results or experience that aren't in this document. To change it, either edit it directly (keep the labels before each colon) or ask Claude: "update my CV history: ...". When you have a new CV, say "add my new CV".
+
+Your current CV: everything on the CV you'd send today is marked [current]. Tailored CVs are your full current CV with the wording tweaked for each job. Things only on older CVs are kept here (unmarked) and are only used if you ask.
+
+Theme tags in square brackets help Claude find relevant bullets. Use any of: [FP&A] [reporting] [systems] [M&A] [leadership] [transformation] [commercial] [cost] [cash] [audit] [stakeholders] [process] [data] [strategy] [operations] [people] [compliance] [sales] [technical] or add your own.
+
+== CONTACT ==
+Full name:
+Location:
+Phone:
+Email:
+LinkedIn:
+Other links:
+Help: The CV file everything marked [current] came from, when you gave it, and how many pages it is.
+Current CV:
+
+== PROFILE ==
+Help: The profile from your current CV, word for word. Profiles from older CVs are kept as "Earlier profile:" lines.
+Profile:
+
+== KEY SKILLS ==
+Help: Comma-separated, in your current CV's order. Skills only on older CVs go on the "Other skills" line.
+Skills on current CV:
+Other skills:
+
+== QUALIFICATIONS ==
+Help: One per line, as "Qualification | Awarding body | Year". Start the line with [current] if it's on your current CV.
+
+== EDUCATION ==
+Help: One per line, as "Course or degree | Institution | Year". Start the line with [current] if it's on your current CV.
+
+== CAREER HISTORY ==
+Help: Newest role first. Copy the block below for each role. Dates as Mon YYYY (for example Mar 2021). Use "Present" for a role you're still in. Employment type is one of Permanent, Interim, Contract, Consultancy. "Shown on current CV as" is Full (with bullets) or One line. Bullets on your current CV start with [current], in the same order and wording as your CV; a different wording of the same achievement from an older CV goes on an indented "- also:" line beneath it.
+
+Role:
+Company:
+Location:
+Start:
+End:
+Employment type:
+On current CV: Yes
+Shown on current CV as: Full
+Summary:
+Bullets:
+- [current][tag]
+    - also: [tag]
+
+== OTHER ==
+Help: Anything else you might want on a CV (languages, volunteering, awards, interests), one per line. Start the line with [current] if it's on your current CV.
+
+== CONFIRMED DECISIONS ==
+Help: Setup records here how it settled differences between your CVs, so it never asks twice.

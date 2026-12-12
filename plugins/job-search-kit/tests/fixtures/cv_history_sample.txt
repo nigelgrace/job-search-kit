@@ -1,0 +1,71 @@
+CV HISTORY (MASTER RECORD)
+
+== CONTACT ==
+Full name: Alex Sample
+Location: Leeds
+Phone: 07700 900123
+Email: alex.sample@example.com
+LinkedIn: linkedin.com/in/alexsample
+Other links:
+Current CV: Alex Sample CV.docx, given 1 Nov 2026, 2 pages
+
+== PROFILE ==
+Profile: Finance manager with ten years in FP&A and reporting across retail and manufacturing.
+Earlier profile: Qualified accountant with a background in audit.
+
+== KEY SKILLS ==
+Skills on current CV: FP&A, Power BI, Budgeting, Stakeholder management
+Other skills: SQL, Audit
+
+== QUALIFICATIONS ==
+[current] ACCA | Association of Chartered Certified Accountants | 2016
+
+== EDUCATION ==
+[current] BSc Accounting | University of Leeds | 2012
+
+== CAREER HISTORY ==
+
+Role: Finance Manager
+Company: Northwind Retail
+Location: Leeds
+Start: Mar 2021
+End: Present
+Employment type: Permanent
+On current CV: Yes
+Shown on current CV as: Full
+Summary:
+Bullets:
+- [current][FP&A] Cut month-end close from 10 to 5 days.
+    - also: [FP&A] Reduced month-end close time by half.
+- [current][reporting] Built Power BI reporting for 40 budget holders.
+- [systems] Led migration to a new ERP system.
+
+Role: Senior Analyst
+Company: Contoso Manufacturing
+Location: Bradford
+Start: Jun 2016
+End: Feb 2021
+Employment type: Permanent
+On current CV: Yes
+Shown on current CV as: Full
+Summary:
+Bullets:
+- [current][cost] Found £200k of annual cost savings in logistics.
+- [current][stakeholders] Partnered with 6 site managers on budgets.
+
+Role: Audit Associate
+Company: Fabrikam LLP
+Location: Leeds
+Start: Sep 2012
+End: May 2016
+Employment type: Permanent
+On current CV: Yes
+Shown on current CV as: One line
+Summary:
+Bullets:
+- [audit] Audited 12 mid-sized clients a year.
+
+== OTHER ==
+[current] Languages: French (conversational)
+
+== CONFIRMED DECISIONS ==

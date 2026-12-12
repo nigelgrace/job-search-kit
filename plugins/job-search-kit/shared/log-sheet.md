@@ -87,5 +87,5 @@ A tailored CV or cover letter for a job not in the log (a pasted advert or link)
 
 ## Updating the Status from chat
 
-The `job-tracker` skill writes columns Q (Status) and X (Status date) of a row as two single-cell writes (never the range Q:X), and nothing else. It adds a `Runs` row only for a job log review (`status-review.md`), which uses the same writes.
+In job rows, the `job-tracker` skill writes only columns Q (Status) and X (Status date), as two single-cell writes (never the range Q:X). Its only other writes are missing header cells in row 1 ("Logs from earlier versions" above), and one `Runs` row for a job log review (`status-review.md`), which uses the same Status writes.
 

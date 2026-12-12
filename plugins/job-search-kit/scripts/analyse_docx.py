@@ -123,10 +123,15 @@ def format_groups(p):
         if kinds.get(id(r)):
             fmt["link"] = kinds[id(r)]
         text = run_text(r)
-        if groups and groups[-1]["format"] == fmt:
+        # Same rule as build_docx.fill_paragraph: a whitespace-only run (such as a lone tab) is a
+        # separator group of its own. It is kept as it is and takes no segment.
+        separator = text != "" and text.strip() == "" and "\n" not in text
+        if groups and groups[-1]["format"] == fmt and not separator and not groups[-1].get("separator"):
             groups[-1]["text"] += text
         else:
             groups.append({"format": fmt, "text": text})
+            if separator:
+                groups[-1]["separator"] = True
     return groups
 
 
@@ -137,7 +142,8 @@ def para_info(p, styles):
     info["style"] = styles.get(style_id, style_id) if style_id else "Normal (default)"
     groups = format_groups(p)
     info["text"] = "".join(g["text"] for g in groups)[:160]
-    info["format_groups"] = [{"text": g["text"][:60], **g["format"]} for g in groups if g["text"].strip() or g["format"]]
+    info["format_groups"] = [{"text": g["text"][:60], **g["format"], **({"separator": True} if g.get("separator") else {})}
+                             for g in groups if g["text"].strip() or g["format"] or g.get("separator")]
     if ppr is not None:
         numpr = ppr.find(qn("w:numPr"))
         if numpr is not None:

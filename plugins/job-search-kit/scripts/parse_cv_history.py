@@ -295,6 +295,9 @@ def main():
         warnings.append(f"{untagged} bullet(s) have no theme tag (still usable).")
     if not data["contact"].get("full_name"):
         warnings.append("Full name is missing from CONTACT.")
+    for key, label in (("email", "Email"), ("phone", "Phone")):
+        if not data["contact"].get(key):
+            warnings.append(f"{label} is missing from CONTACT (employers need it to reach you).")
     if not data["roles"]:
         warnings.append("No roles found in CAREER HISTORY.")
 

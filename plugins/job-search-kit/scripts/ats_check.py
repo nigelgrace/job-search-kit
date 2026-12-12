@@ -154,6 +154,8 @@ def guess_headings(document, name=""):
             first = False
             continue
         if first:
+            if contact_bits(text):              # contact details above the name (as make_ats_template puts them)
+                continue
             first = False
             if not text.isupper():              # the first line of a CV is normally the person's name
                 continue
@@ -190,10 +192,10 @@ def nearest_standard(heading):
         if words & set(hints) or any(words & set(n.split()) for n in STANDARD_HEADINGS[key]):
             best = DISPLAY[key]
             break
-    best = best or "Experience or Key Skills"
+    options = [best] if best else ["Experience", "Key Skills"]
     if heading.isupper():
-        return best.upper()
-    return best
+        options = [o.upper() for o in options]
+    return " or ".join(options)
 
 
 def fonts_used(document):

@@ -4,3 +4,4 @@ __pycache__/
 *.plugin
 *.skill
 *.zip
+.pytest_cache/

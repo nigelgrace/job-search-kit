@@ -11,6 +11,8 @@
 | --- | --- |
 | Get a tailored CV for a job from the search | **tailor my CV for job 2** (any number) |
 | Get a cover letter for a job from the search | **write a cover letter for job 2** |
+| Record that you've applied (or had an interview, a rejection or an offer) | **I've applied for job 2** |
+| See where your applications stand | **what have I applied for** |
 | Update your current CV (when you have a new one) | **add my new CV** |
 | Change how jobs are scored, or the minimum score | **change my job scoring** |
 | Change job titles, salary, location, commute, office days, exclusions | **update my search preferences** |
@@ -19,6 +21,7 @@
 | Change how the CV and cover letter look | **change my CV layout** |
 | Add or correct a fact or achievement in your career record | **update my CV history: ...** |
 | Change where results are emailed | **change my results email** |
+| Change how new chats are named | **change my chat names** |
 
 Then: "You can also edit your Preferences document directly: [link]."
 

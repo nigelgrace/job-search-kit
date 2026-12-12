@@ -78,5 +78,11 @@ Create PDF copies: No
 Help: Yes saves your tailored CVs and cover letters to your Google Drive and emails you the link. No sends them only in the Claude chat.
 Save files to Google Drive: Yes
 
+== CHAT NAMES ==
+Help: The name given to each new chat where you run a job search. {date} becomes the search date (YYYY-MM-DD). Write Off to leave chat names alone.
+Chat name for job searches: Job Search {date}
+Help: The name given to each new chat where you ask for a tailored CV or cover letter. {company} and {job title} come from the advert, {date} is today (YYYY-MM-DD). Write Off to leave chat names alone.
+Chat name for tailored CVs: CV - {company} - {job title}
+
 == JOB SOURCES ==
 Help: The job sites Claude searches for you. None are switched on until you choose them: run job-search-setup and choose "Job sites" to add, test, sign in to or remove sites. To pause a site, change its "Enabled" line to No. Please don't edit the other lines by hand.

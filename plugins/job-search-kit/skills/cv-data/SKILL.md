@@ -11,7 +11,7 @@ Reference files are in the plugin's `shared/` folder, two levels up from this sk
 
 ## First: check connections and find the file
 
-1. Check the **Google Drive** connection (`shared/connector-check.md`).
+1. Check the **Google Drive** and **Google Docs** connections (`shared/connector-check.md`).
 2. Find the workspace and `CV History` (`shared/drive-workspace.md`). If either is missing, send the user to **job-search-setup** (CVs section).
 
 ## Reading the record (for other skills)

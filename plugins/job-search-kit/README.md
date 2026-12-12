@@ -14,7 +14,7 @@ Then, for any job you want to apply for, say **tailor my CV for job 2** (or past
 ## What you need
 
 - A Claude plan that allows plugins and connectors.
-- A **Google account** (Gmail and Google Drive). This kit doesn't work with Outlook or other email providers.
+- A **Google account**, connected to Claude four times: **Gmail**, **Google Drive**, **Google Sheets** and **Google Docs**. Setup shows you how. This kit doesn't work with Outlook or other email providers.
 - Your CVs (Word or PDF), including older ones if you have them.
 - About 15 to 20 minutes for setup.
 - The **Claude desktop app** if you want to search sites that Claude reaches through its built-in browser (Totaljobs, CV-Library, LinkedIn and others). Indeed, Reed and a few more work in any Claude app.
@@ -28,7 +28,7 @@ Then, for any job you want to apply for, say **tailor my CV for job 2** (or past
 
 **Updates:** new versions arrive through the marketplace. Use **Check for updates**, or turn on **Sync automatically**.
 
-**Sent the file instead?** Drag the `.plugin` file into a Claude chat and click the button on the preview to install it.
+**Sent the file instead?** In Claude, open **Customize**, then **Plugins**, click **Add**, then **Upload plugin**, and choose `job-search-kit.zip`.
 
 **Using Claude Code?** Run `/plugin install job-search-kit --marketplace nigelgrace/job-search-kit`.
 
@@ -39,12 +39,13 @@ In a new chat, type:
 > **run job-search-setup**
 
 Claude will:
-- Help you connect **Gmail** and **Google Drive** (click Connect and sign in when asked).
+- Help you connect **Gmail**, **Google Drive**, **Google Sheets** and **Google Docs** (click Connect and sign in when asked).
 - Ask for your CVs (current and older ones), ask which is your **current CV**, and merge them into one master career record, checking with you anything that doesn't match between versions.
 - Ask which CV has the layout you like, then copy it exactly for every future CV and cover letter. You'll see a sample to approve.
 - Ask what you're looking for: job titles, salary, location, commute, days in the office, companies to avoid.
 - Offer you a list of job sites that suit your field, and test each one you pick.
 - Explain how jobs are scored and let you change it.
+- Ask what to call new chats, for example **Job Search 2026-12-12** for a search and **CV - Example Ltd - Head of Marketing** for a tailored CV.
 - Send a test email to check your results will reach you.
 - Offer a **quick test search** that finds just one job, so you can see what results look like, and then a tailored CV for it if you'd like.
 
@@ -59,6 +60,8 @@ Everything is saved in a folder called **Job Search (Claude)** in your Google Dr
 | **run a test job search** | A quick one-job search |
 | **tailor my CV for job 2** | A tailored CV for job 2 from your last search (any number), with the offer of a cover letter |
 | **write a cover letter for job 2** | A cover letter for that job |
+| **I've applied for job 2** | Marks it Applied in your job log (also: "I got an interview for job 2", "rejected", "offer", "not interested") |
+| **what have I applied for** | A short list of your applications, grouped by where they stand |
 | **tailor my CV for this job** (with the advert or a link) | A tailored CV for any other job |
 | **add my new CV** | Updates your current CV in your career record |
 | **run job-search-setup** | Set up, or change anything |
@@ -76,6 +79,21 @@ Say any of these and Claude goes straight to the right step:
 | How the CV and cover letter look | **change my CV layout** |
 | A fact or achievement in your career record | **update my CV history: ...** |
 | Where results are emailed | **change my results email** |
+| How new chats are named | **change my chat names** |
+
+## Keeping your usage down
+
+Each search reads your preferences, career record, job sites and adverts, and everything earlier in a chat is re-read every time you send a message. So:
+
+- **Start a new chat for each job search**, and another for each tailored CV. Nothing is lost: your job log keeps track, so a new chat can still find "job 2 from my last search", and you can always reopen an old chat to ask about its jobs.
+- Ask for the **cover letter in the same chat**, straight after its tailored CV. It reuses the work already done.
+- Run **setup in its own chat**.
+- For small changes (minimum salary, commute, shortlist size), **edit your Preferences document directly** rather than running setup.
+- **Desktop-app sites cost more to search** than Indeed or Reed. Switch off any that rarely find you anything.
+- A smaller **Shortlist size** and **Search cap** make each search cheaper.
+- **PDF copies** and **saving to Drive** each add a little to every tailored CV. Turn off what you don't need.
+
+New chats are named for you (you choose the names in setup, or say **change my chat names**). Only new chats are named: a chat you were already using keeps its name.
 
 ## Your current CV
 
@@ -127,7 +145,7 @@ Open **Job Search (Claude) › Preferences** in Google Drive and edit the text a
 ## Your job log
 
 **Job Search (Claude) › Job Search Log** has three tabs:
-- **Shortlisted**: every job you were sent, with its source, score, apply link and any tailored documents you asked for. Use the **Status** column (Applied, Interviewing, Rejected, Offer, Not interested): jobs you mark are never shown again.
+- **Shortlisted**: every job you were sent, with its source, score, apply link and any tailored documents you asked for. The **Status** column (Applied, Interviewing, Rejected, Offer, Not interested) records where each one stands, with the date it changed. Say **I've applied for job 2** (or got an interview, rejected, offer, not interested) and Claude updates it for you, or type it in yourself. Jobs with a status are never shown again.
 - **Reviewed**: jobs that were checked but not shortlisted, with the reason.
 - **Runs**: one line per search, showing which sites were used and how many jobs each found.
 
@@ -144,14 +162,17 @@ Open **Job Search (Claude) › Preferences** in Google Drive and edit the text a
 | "I can't find your Job Search (Claude) folder" | It's been renamed, binned or deleted. Rename it back, restore it, or run job-search-setup. |
 | "You don't have any job sources switched on" | Run job-search-setup and choose Job sites. |
 | No email arrived | Check spam, then the "Recipient email" line in your Preferences. |
+| "Your job log wasn't updated" | Your Google Sheets connection may have expired. Reconnect it in Claude's settings under Connectors. |
 | A site "wasn't searched" | The email says why and what to do: usually reconnect it, run from the desktop app, or try again next time. |
 | Too few jobs | Lower "Score threshold", widen "Maximum commute", add search keywords, or add another site. |
 | Jobs aren't a good fit | Raise "Score threshold", tighten "Target job titles", and check your CV History has your recent achievements. |
 | "I need your latest CV" | Your career record doesn't mark your current CV yet (records from before version 0.5). Attach your latest CV and Claude will mark it. |
 | A tailored CV is longer than mine | Claude flags it and shortens the reworded bullets. Ask for "keep it to [n] pages" if you want it shorter still. |
 | Searches feel slow | Fewer desktop-app sites and a smaller "Shortlist size" both speed things up. |
+| Using up your Claude allowance quickly | Start a new chat for each search and each tailored CV. See "Keeping your usage down". |
+| A chat wasn't named | Only chats that start with a search or tailored CV are named, and only in Claude apps that allow it. Check the "Chat name" lines in your Preferences. |
 | Upgrading from version 0.1 | Run job-search-setup once: choose Job sites to pick your sites again, and CV layout to refresh your template. Your career record, preferences and log carry over. |
 
 ## What's inside (for the curious)
 
-Five skills (**job-search-setup**, **job-search**, **cv-data**, **cv-formatter**, **cover-letter-generator**), shared guidance files, a catalogue of tested job sites, blank templates, and small helper scripts that copy your CV layout exactly, check it for application systems, and check every document.
+Six skills (**job-search-setup**, **job-search**, **cv-data**, **cv-formatter**, **cover-letter-generator**, **job-tracker**), shared guidance files, a catalogue of tested job sites, blank templates, and small helper scripts that copy your CV layout exactly, check it for application systems, and check every document.

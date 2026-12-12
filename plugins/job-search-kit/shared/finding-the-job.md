@@ -11,11 +11,13 @@ Phrases such as "job 2", "job 2 from my last search", "the Finance Director job 
 1. Read the log's `Runs` tab (it's short) and find the search:
    - "last search" or just "job [n]": the most recent row whose type is `Search` or `Test run`
    - a day or date: the search run on that day (if there were several, use the latest and say so)
-2. That run's `Shortlisted` rows are the rows after the previous run's "Last row used in Shortlisted" (column N), up to and including this run's. Rows were written in the email's numbering order, so job [n] is the n-th row of that range. Read only that row (columns A to U). Column U holds the bullet order suggested in the search email.
-3. A title or company instead of a number: search the `Shortlisted` tab's columns B and C (most recent first) and confirm with the user if more than one matches.
-4. If the number is beyond the run's range, say how many jobs that search had and ask which one.
+2. Read `Shortlisted!V2:W` (search labels and job numbers only). Job [n] is the row whose column V equals that run's `Runs` column A exactly and whose column W is n. Empty rows come back as empty entries, so the n-th entry read (counting from 1) is sheet row n + 1.
+   - **No row carries that run's label** (a search from before version 0.6.0): use the old method. That run's rows are the rows after the previous `Runs` row's "Last row used in Shortlisted" (column N), up to and including this run's. Job [n] is the n-th row of that range.
+3. Read only the columns the task needs from that one row (a tailored CV or cover letter reads A to U; column U holds the bullet order suggested in the search email).
+4. A title or company instead of a number: search the `Shortlisted` tab's columns B and C (most recent first) and confirm with the user, with tappable choices, if more than one matches.
+5. If no row has that number, say how many jobs that search had and ask which one.
 
-Keep the row number: the CV or cover letter link is written back to this row.
+Keep the row number: the CV or cover letter link (or, for `job-tracker`, the Status) is written back to this row.
 
 ## 3. Getting the full advert (cheapest first)
 1. **The source's connector** with the row's `Source job ID` (for example Indeed's `get_job_details`).

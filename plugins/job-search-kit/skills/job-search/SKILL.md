@@ -39,16 +39,18 @@ A one-job request that doesn't mention a test is a normal run with a shortlist o
 
 ## Stage 1: check connections and find the workspace
 
-Follow `shared/connector-check.md` (Drive and Gmail are required; a missing source connector or browser only fails that source) and `shared/drive-workspace.md`. If the workspace or a required file is missing, say which part of **job-search-setup** fixes it, and stop. The CV templates aren't needed for a search.
+If this chat already holds an earlier job search or setup, say once, then carry on: "Tip: this chat already has a lot in it. Starting a new chat for each search uses less of your Claude allowance." Never refuse or stop.
+
+Follow `shared/connector-check.md` (Drive, Sheets and Gmail are required; Docs only if a chat-name answer needs saving, `shared/chat-names.md`; a missing source connector or browser only fails that source) and `shared/drive-workspace.md`. If the workspace or a required file is missing, say which part of **job-search-setup** fixes it, and stop. The CV templates aren't needed for a search.
 
 ## Stage 2: prepare once
 
-1. Read the `Preferences` doc and check it (`shared/preferences-format.md`). Stop with clear instructions only if a required setting is missing or no source is enabled.
+1. Read the `Preferences` doc and check it (`shared/preferences-format.md`). Stop with clear instructions only if a required setting is missing or no source is enabled. Then, if this search is the first request in the chat, name the chat from `Chat name for job searches` (`shared/chat-names.md`).
 2. Save the text of `CV History` and run `parse_cv_history.py` on it ("Prepare once" in `shared/building-documents.md`, career record only: skip the template and maps). Read the digest.
    - **No current-CV markers** (`current_markers` is 0): **stop before searching.** Follow "Current CV markers missing" in `shared/cv-history-format.md`: ask for the latest CV, mark CV History, and only then carry on with the search.
    - No roles at all: stop and point to job-search-setup (CVs).
 3. Read the recent part of the log (`shared/log-sheet.md`) to get the jobs to skip.
-4. Note the start time for the log.
+4. Note the start time for the log, as `YYYY-MM-DD HH:MM`. It's this search's label (`shared/log-sheet.md`).
 
 ## Stage 3: search
 
@@ -68,7 +70,7 @@ Send the email as `shared/email-format.md` describes, with the jobs numbered and
 
 ## Stage 6: log
 
-Append to `Shortlisted` (in the same order as the email numbering, with `CV file` and `Cover letter file` set to "Not made", the source job ID in column T and any suggested bullet order in column U), `Reviewed` and `Runs`. One call per tab (`shared/log-sheet.md`).
+Append to `Shortlisted` (in the same order as the email numbering, with `CV file` and `Cover letter file` set to "Not made", the source job ID in column T, any suggested bullet order in column U, this search's label in column V and the job's number in column W), `Reviewed` and `Runs`. The label is the run's start time as `YYYY-MM-DD HH:MM`, written identically in `Runs` column A. One call per tab (`shared/log-sheet.md`).
 
 ## Stage 7: finish in chat
 
@@ -76,12 +78,15 @@ Keep it short:
 - The shortlisted jobs, numbered, each as "[n]. Title at Company, score, source", with the score breakdown line and one sentence on why it fits. A test-run job below the threshold is labelled "Below your minimum score of [t]: shown so you can see the output".
 - "I've emailed the details to [address]."
 - One line: "Say **tailor my CV for job 2** (or any number) or **write a cover letter for job 2** when you want one."
+- One line: "Tip: for each tailored CV, and for your next search, start a new chat. It uses less of your Claude allowance, and your log keeps track, so a new chat can still find job 2."
 - Any source problem in one line each, with the fix, and any sign-in offer (`sources-run.md`).
 - Then the guidance in `shared/after-run-guide.md` (full table after a test run or the first full run; one line after that).
 
 After a test run, add: "Want to see a tailored CV for this job? Say **tailor my CV for job 1**."
 
-If the user replies **tailor my CV for job [n]** or **write a cover letter for job [n]**, follow `../cv-formatter/` or `../cover-letter-generator/`. If they reply **sign in to [source]**, follow "Sign in to a source" in `shared/sources-setup.md`. Anything else to change goes straight to that part of job-search-setup (`../job-search-setup/`).
+Last of all, if the Preferences doc has neither chat-name line, ask the chat-names question from `shared/chat-names.md`.
+
+If the user replies **tailor my CV for job [n]** or **write a cover letter for job [n]**, follow `../cv-formatter/` or `../cover-letter-generator/` here (it's their choice; don't insist on a new chat). If they reply **I've applied for job [n]** or similar, follow `../job-tracker/`. If they reply **sign in to [source]**, follow "Sign in to a source" in `shared/sources-setup.md`. Anything else to change goes straight to that part of job-search-setup (`../job-search-setup/`).
 
 ## Rules
 

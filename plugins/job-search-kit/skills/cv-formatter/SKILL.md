@@ -11,13 +11,15 @@ Reference files are in the plugin's `shared/` folder, two levels up from this sk
 
 ## 1. Check and find
 
-1. `shared/connector-check.md`: Google Drive (and Gmail, if the file will be saved to Drive and emailed).
+1. `shared/connector-check.md`: Google Drive and Google Sheets (and Gmail, if the file will be saved to Drive and emailed).
 2. `shared/drive-workspace.md`: find `CV History`, `Preferences`, `CV Template.docx`, `CV Template Map.json` and the log. If the layout files are missing, point the user to **job-search-setup** (CV layout).
 3. Prepare the work folder and digest ("Prepare once" in `shared/building-documents.md`). **If CV History has no current-CV markers, stop here** and follow "Current CV markers missing" in `shared/cv-history-format.md` before anything else.
 
 ## 2. Get the job
 
 Follow `shared/finding-the-job.md`: a pasted advert or link, or a job from a past search ("job 2"). No advert: ask for it. Never make a generic CV.
+
+**Chat name**: once the job is known, if this request is the first in the chat, name the chat from `Chat name for tailored CVs` (`shared/chat-names.md`). Read `Preferences` now if you haven't yet; the next steps use it too.
 
 ## 3. Match
 
@@ -39,8 +41,8 @@ Build in one call and fix reported issues once.
 2. If `Save files to Google Drive` is Yes: save to `Applications › YYYY-MM-DD [Company] - [Job title]` (`shared/building-documents.md`, "Delivering the files"), and send a short email with the link (`shared/email-format.md`, tailored subject).
 3. Log it (`shared/log-sheet.md`, including the check for missing headers):
    - a job from a past search: update that row's `CV file` (column M) with the link, or "In chat only"
-   - a new job: add one `Shortlisted` row with Source `Manual`, the score breakdown and the ATS coverage
-   - either way, one `Runs` row with type `Manual`
+   - a new job: add one `Shortlisted` row with Source `Manual`, the score breakdown, the ATS coverage and `Manual` in column V (Search label)
+   - either way, one `Runs` row with type `Manual`, including columns N and O
 4. Reply briefly:
    - the score with its breakdown line, and the ATS line
    - what was changed: which bullets were moved to the top of which role (quoting the start of each, with the reason), and in one line how many bullets and whether the profile were reworded and the skills reordered. If the order differs from the one suggested in the search email, say why.
@@ -49,6 +51,10 @@ Build in one call and fix reported issues once.
    - where the file is, and: "Please read it before you send it."
    
    Then offer: "Would you like a cover letter for this one too?" If yes, follow `../cover-letter-generator/`, reusing the same work folder, fit map and Drive folder.
+
+   End with: "When you've applied, say **I've applied for job [n]** and I'll update your log." For a job not from a search, use "**I've applied for the [Company] job**". Leave this out if the cover letter follows straight away (the letter's reply says it).
+
+   Last of all, if the Preferences doc has neither chat-name line, ask the chat-names question from `shared/chat-names.md` (once per chat).
 
 ## Rules
 

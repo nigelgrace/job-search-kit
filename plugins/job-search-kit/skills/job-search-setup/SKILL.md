@@ -1,6 +1,6 @@
 ---
 name: job-search-setup
-description: First-time setup and later changes for the job-search plugin. Connects Gmail and Google Drive, builds the user's master career record from their CVs, captures their CV layout (with an ATS check and an ATS-safe option), records their search preferences and how jobs are scored, creates the job log, lets them choose, add, test, sign in to or remove job sites (tailored to their field), and offers a quick one-job test search. Use when the user says "set up job search", "run job-search-setup", "update my search preferences", "change my job scoring", "change my scoring", "change the weightings", "change the minimum score", "change my job sites", "add a job site", "add Reed/LinkedIn/etc.", "test my job sources", "sign in to LinkedIn for job search", "change my CV layout", "change my CV template", "check my CV for ATS", "make my CV ATS-friendly", "change my results email", "add my new CV", "here's my latest CV", "update my current CV", or when job-search reports that setup is missing or incomplete.
+description: First-time setup and later changes for the job-search plugin. Connects Gmail, Google Drive, Google Sheets and Google Docs, builds the user's master career record from their CVs, captures their CV layout (with an ATS check and an ATS-safe option), records their search preferences and how jobs are scored, creates the job log, lets them choose, add, test, sign in to or remove job sites (tailored to their field), and offers a quick one-job test search. Use when the user says "set up job search", "run job-search-setup", "update my search preferences", "change my job scoring", "change my scoring", "change the weightings", "change the minimum score", "change my job sites", "add a job site", "add Reed/LinkedIn/etc.", "test my job sources", "sign in to LinkedIn for job search", "change my CV layout", "change my CV template", "check my CV for ATS", "make my CV ATS-friendly", "change my results email", "change my chat names", "add my new CV", "here's my latest CV", "update my current CV", or when job-search reports that setup is missing or incomplete.
 ---
 
 # Job search setup
@@ -19,7 +19,7 @@ Reference files are in the plugin's `shared/` folder, two levels up from this sk
 
 ## Step 0: connections (always first)
 
-Follow `shared/connector-check.md` for **Google Drive and Gmail**. Do nothing else until both pass. No Google account: explain that the plugin needs Gmail and Google Drive, and stop.
+Follow `shared/connector-check.md` for **Google Drive, Google Sheets, Google Docs and Gmail**. Do nothing else until all four pass. No Google account: explain that the plugin needs a Google account (Gmail, Drive, Sheets and Docs), and stop.
 
 ## Step 1: what does the user want?
 
@@ -44,6 +44,7 @@ Look for the workspace (`shared/drive-workspace.md`).
 | change my job sites, add a job site, test or sign in to a source | F |
 | change my CV layout or CV template, check my CV for ATS | C (the "Change my CV layout" choices) |
 | change my results email | D, email question and test email only |
+| change my chat names | D, step 3a only |
 | update my CV history: ..., add my new CV | small changes: follow the `cv-data` skill (`../cv-data/`); a whole new CV: B |
 
 Before changing an existing file, back it up (`drive-workspace.md`).
@@ -88,6 +89,7 @@ Read `shared/preferences-format.md`.
    - **Exclusions**: companies, places, title words to avoid; whether to hide agency listings.
 2. **Search keywords**: propose 3 to 6 broad keywords from the titles and sector (for example "marketing manager", "head of marketing", "brand manager", "digital marketing") and explain in one line that broad words find more. Save what they agree.
 3. **Defaults**: show these in one message and ask "Happy with these, or change any?": up to 5 jobs per run, CVs of 2 pages (3 when justified), earlier career after 12 years, jobs hidden for 30 days once shown, Word files saved to Drive and linked in the email, no PDF copies. Mention that turning PDF copies on, or saving to Drive, makes runs slower.
+3a. **Chat names**: ask: "I can name each new chat so it's easy to find later. Job searches: **Job Search [today's date as YYYY-MM-DD]**. Tailored CVs: **CV - Example Ltd - Head of Marketing**. Happy with these?" Tappable: **Use these** / **Choose my own** / **Don't name chats**, plus Go back and Cancel. "Choose my own" works as in `shared/chat-names.md`. Save the answers as the two `Chat name for ...` lines (`Off` for "Don't name chats"). On a later change, replace those two lines; if the doc has neither (made before version 0.6.0), add the section as `shared/chat-names.md` describes.
 4. **How jobs are scored**: follow "Explaining and changing the score" below.
 5. Check each answer as it comes in; confirm obvious slips ("Did you mean Guildford?", "£60,000, right?").
 6. Save the `Preferences` doc from `templates/Preferences.txt` with the answers and the sectors line. For later changes, edit only the lines affected.
@@ -126,12 +128,13 @@ Load the built-in browser tools (and the `built-in-browser` skill, if listed) be
    - "Say **run job search** to find and shortlist jobs, or **run a job search for 2 jobs** for a smaller run. Say **tailor my CV for this job** with an advert or link for a one-off."
    - The table of change phrases from `shared/after-run-guide.md`.
    - If any browser source is enabled: "Run job searches from the Claude desktop app."
+   - "**Start a new chat each time you run a job search** (and for each tailored CV). It uses less of your Claude allowance, and each one gets its own name so you can find it later. Your job log keeps track of everything, so a new chat can still find job 2."
    - The privacy note from `shared/drive-workspace.md`.
 3. Offer (tappable):
    - **Quick test search (one job)**: "I'll search your job sites and pick the single best match, so you can see what results look like. Then you can ask me to tailor your CV for it."
    - **Full job search now**
    - **Not now**
-4. For a test run or a full run, follow the `job-search` skill (`../job-search/`), telling it which kind of run it is. Don't change any Preferences for a test run.
+4. For a test run or a full run, follow the `job-search` skill (`../job-search/`), telling it which kind of run it is. Don't change any Preferences for a test run. A search straight after setup runs in this chat, so the chat isn't named: that's fine.
 
 ## Rules
 

@@ -22,11 +22,14 @@ In the `Job Search (Claude)` folder, with three tabs. Row 1 holds the headers.
 | N | Cover letter file | As column M, for cover letters |
 | O | Emailed | Yes / No / Failed |
 | P | Job key | See below |
-| Q | Status | Left blank for the user: Applied, Interviewing, Rejected, Offer, Not interested |
+| Q | Status | Applied, Interviewing, Rejected, Offer or Not interested. Blank when written by a search. Set by the user, by hand or from chat with the `job-tracker` skill |
 | R | Score breakdown | "Experience 34/40 · Title 25/25 · Location 14/20 · Level and pay 11/15". Add "(below threshold, test run)" when the 55-point fallback was used |
 | S | ATS coverage | Filled in when a tailored CV is made: "9/11; missing: IFRS 16, Workday", or "11/11" |
 | T | Source job ID | The source's own ID for the job where it has one (for example Indeed's job ID), so a tailored CV can fetch the full advert cheaply |
 | U | Suggested bullet order | Written by a search, from the fit map: "r1b3 'Built a Power BI board pack...' and r1b4 'Saved £120k...' to top of r1 (reporting, cost focus)", or blank when no change is suggested. A tailored CV for this job starts from it |
+| V | Search label | The search's date and time, `YYYY-MM-DD HH:MM`, exactly as written in that search's `Runs` column A. `Manual` for rows added for a pasted advert or link |
+| W | Job number | The job's number in that search's email (1, 2, 3). Blank for manual rows |
+| X | Status date | `YYYY-MM-DD`, written with the Status by the `job-tracker` skill. Blank if the Status was typed by hand |
 
 ## Tab `Reviewed` (considered but not shortlisted)
 
@@ -36,13 +39,13 @@ Duplicates within a run and jobs already in the log are not written again.
 
 ## Tab `Runs` (one row per run)
 
-A Run date and time · B Run type (Search / Test run / Manual) · C Sources attempted · D Sources failed ("name: code and reason") · E Searches made · F Jobs found per source ("Indeed 64; Reed 23") · G After duplicates removed · H Excluded by rules · I Scored · J Shortlisted · K Files folder link · L Email sent (Yes/No) · M Notes · N Last row used in Shortlisted · O Last row used in Reviewed
+A Run date and time (`YYYY-MM-DD HH:MM`, the user's local time; a search's label in `Shortlisted` column V) · B Run type (Search / Test run / Manual) · C Sources attempted · D Sources failed ("name: code and reason") · E Searches made · F Jobs found per source ("Indeed 64; Reed 23") · G After duplicates removed · H Excluded by rules · I Scored · J Shortlisted · K Files folder link · L Email sent (Yes/No) · M Notes · N Last row used in Shortlisted · O Last row used in Reviewed
 
-Columns N and O let the next run read only recent rows.
+Columns N and O let the next run read only recent rows. Every run writes them, including `Manual` runs: take the last row from the append result of this run's `Shortlisted` and `Reviewed` writes. If this run wrote no rows to a tab, copy that column from the previous `Runs` row.
 
 ## Logs from earlier versions
 
-Before the first write of a run, read row 1 of each tab (one call each, or one batch). Any header listed above that is missing at the end of a tab (`Score breakdown` in Shortlisted column R and Reviewed column K; `ATS coverage` in Shortlisted column S; `Source job ID` in Shortlisted column T; `Suggested bullet order` in Shortlisted column U; `Last row used in Shortlisted` and `Last row used in Reviewed` in Runs columns N and O) is written into row 1 first. Never move or overwrite existing columns: the user's Status entries stay where they are.
+Before the first write of a run, read row 1 of each tab (one call each, or one batch). Any header listed above that is missing at the end of a tab (`Score breakdown` in Shortlisted column R and Reviewed column K; `ATS coverage` in Shortlisted column S; `Source job ID` in Shortlisted column T; `Suggested bullet order` in Shortlisted column U; `Search label`, `Job number` and `Status date` in Shortlisted columns V, W and X; `Last row used in Shortlisted` and `Last row used in Reviewed` in Runs columns N and O) is written into row 1 first. Never move or overwrite existing columns: the user's Status entries stay where they are.
 
 ## Job key
 
@@ -70,9 +73,17 @@ Append all rows for a tab in **one** call each: `Shortlisted!A1`, `Reviewed!A1`,
 
 ## Search rows and job numbers
 
-A search writes its `Shortlisted` rows in the same order as the email's numbering (job 1 first). Job [n] of a search is therefore the n-th row after the previous `Runs` row's "Last row used in Shortlisted" (column N), up to that search's own value. `shared/finding-the-job.md` uses this to find "job 2 from my last search".
+Every `Shortlisted` row a search writes carries the search's label (column V, the same value as its `Runs` column A) and the job's number in the email (column W). "Job 2 from my last search" is the row with that search's label and job number 2, wherever it sits in the sheet, so sorting, filtering or manual rows added in between never change it. `shared/finding-the-job.md` uses this.
+
+Rows are still written in the email's numbering order (job 1 first). Rows from before version 0.6.0 have no label: for those searches, job [n] is the n-th row after the previous `Runs` row's "Last row used in Shortlisted" (column N), up to that search's own value.
 
 ## Updating a row when documents are made later
 
 When the user asks for a tailored CV or cover letter for a job already in `Shortlisted`, update that row's column M or N (and S for a CV) with one write to those cells. Don't add a second row for the same job. Add one `Runs` row of type `Manual`.
+
+A tailored CV or cover letter for a job not in the log (a pasted advert or link) adds one `Shortlisted` row with Source `Manual`, column V `Manual` and column W blank, plus one `Runs` row of type `Manual`.
+
+## Updating the Status from chat
+
+The `job-tracker` skill writes columns Q (Status) and X (Status date) of a row as two single-cell writes (never the range Q:X), and nothing else. It never adds a `Runs` row.
 

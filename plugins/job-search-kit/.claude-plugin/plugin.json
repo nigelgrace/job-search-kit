@@ -1,6 +1,6 @@
 {
   "name": "job-search-kit",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Searches the job sites you choose, shortlists only strong matches and emails them to you. On request, makes a tailored CV (your full current CV, reworded for the role) and cover letter in your own layout. All personal data stays in your own Google Drive.",
   "author": {
     "name": "Job Search Kit"

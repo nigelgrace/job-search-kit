@@ -45,8 +45,8 @@ Follow `shared/connector-check.md` (Drive, Sheets and Gmail are required; Docs o
 
 ## Stage 2: prepare once
 
-1. Read the `Preferences` doc and check it (`shared/preferences-format.md`). Stop with clear instructions only if a required setting is missing or no source is enabled. Then, if this search is the first request in the chat, name the chat from `Chat name for job searches` (`shared/chat-names.md`).
-2. Save the text of `CV History` and run `parse_cv_history.py` on it (`shared/prepare-once.md`, career record only: skip the template and maps). Read the digest.
+1. Download the `Preferences` doc as plain text (`shared/drive-workspace.md`, "Reading"), read it and check it (`shared/preferences-format.md`). Stop with clear instructions only if a required setting is missing or no source is enabled. Then, if this search is the first request in the chat, name the chat from `Chat name for job searches` (`shared/chat-names.md`).
+2. Download `CV History` as plain text in the same way and run `parse_cv_history.py` on it (`shared/prepare-once.md`, career record only: skip the template and maps). Read the digest.
    - **No current-CV markers** (`current_markers` is 0): **stop before searching.** Follow "Current CV markers missing" in `shared/cv-history-format.md`: ask for the latest CV, mark CV History, and only then carry on with the search.
    - No roles at all: stop and point to job-search-setup (CVs).
 3. Read the recent part of the log (`shared/log-sheet.md`) to get the jobs to skip.

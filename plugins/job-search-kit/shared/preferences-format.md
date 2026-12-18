@@ -4,6 +4,7 @@ Blank template: `templates/Preferences.txt`. Setup uploads it as the Google Doc 
 
 ## Reading it
 
+- Remove a backslash in front of punctuation (for example `FP\&A` is `FP&A`, `\==` is `==`) before matching labels or using values.
 - Match labels without regard to case or spacing.
 - Lists are comma-separated; trim items and drop empty ones.
 - Numbers: strip `£ $ € ,` and spaces; `60k` is 60000; `£500/day` is 500.

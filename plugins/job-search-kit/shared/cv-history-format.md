@@ -41,7 +41,7 @@ Other rules:
 
 ## Building it from several CVs (first setup)
 
-1. Extract the text of every CV the user supplies, each once (.docx with python-docx; PDF with pdftotext or pypdf; Google Docs via the Drive read tool). For a scanned PDF with no text layer, say so and ask for a text-based version, or offer to read it visually page by page.
+1. Extract the text of every CV the user supplies, each once (.docx with python-docx; PDF with pdftotext or pypdf; Google Docs as plain-text downloads, see `drive-workspace.md`). For a scanned PDF with no text layer, say so and ask for a text-based version, or offer to read it visually page by page.
 2. **Ask which one is the current CV** ("the one you'd send today"). Its page count goes on the `Current CV:` line (count it by converting it to PDF, or ask).
 3. Line up roles across CVs by company plus overlapping dates.
 4. **Bullets**: start from the current CV's bullets, in its order and wording, all marked `[current]`. For each achievement from an older CV:

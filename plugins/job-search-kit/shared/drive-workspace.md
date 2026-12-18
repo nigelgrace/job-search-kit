@@ -29,7 +29,7 @@ Keep the file IDs for the rest of the session. Don't search again.
 
 ## Reading
 
-- Google Docs: the Drive read tool (plain text). Find settings by their labels, not by position.
+- Google Docs: the Drive **download** tool, exported as `text/plain` (`download_file_content`, `exportMimeType: text/plain`; search "google drive download" if the name differs). Save the result to a file and read that file. Never use the Drive read tool for `CV History` or `Preferences`: its Markdown output puts backslashes in front of characters such as `=`, `&` and `[`. Find settings by their labels, not by position.
 - Word and JSON files: the Drive download tool, decoded into the work folder. Download each file once per session.
 - Sheet: the Sheets get-values tool, asking only for the columns needed.
 
@@ -38,8 +38,8 @@ Keep the file IDs for the rest of the session. Don't search again.
 - **New Google Doc**: create with text content and `text/plain`, in the folder. Drive converts it.
 - **Word, PDF, JSON**: create with base64 content, the right MIME type and conversion **disabled**. Uploading costs a lot, so upload each file once and only when needed (`building-documents.md`, "Delivering the files").
 - **Copying a file** (for example the letter template from the CV template): use the Drive copy tool. It costs nothing.
-- **One setting in a Doc**: a replace-all-text edit matching the whole existing line.
-- **Large change to a Doc**: back it up, create the new version with the same title, and move the old one to `Backups` renamed `[Title] (backup YYYY-MM-DD HHMM)`. Never leave two files with the same title in the main folder.
+- **One setting or line in a Doc**: a replace-all-text edit matching the whole existing line exactly as it appears in the plain-text download. The read tool's escaped version won't match lines containing `&` or `[`.
+- **Large change to a Doc**: build the new text from the plain-text download, never from the read tool's output. Before uploading, check it contains no `\=`, `\&`, `\[` or `\]`, and remove any backslashes like these first, or they're saved into the Doc for good. Then back the Doc up, create the new version with the same title, and move the old one to `Backups` renamed `[Title] (backup YYYY-MM-DD HHMM)`. Never leave two files with the same title in the main folder.
 - Nothing is ever deleted: old files go to `Backups`.
 
 ## Backups (setup and cv-data only)

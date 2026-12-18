@@ -1,5 +1,6 @@
 import json
 
+import make_fixtures
 from conftest import TODAY, run_script
 
 
@@ -87,6 +88,21 @@ def test_two_present_roles_warn(tmp_path, history_txt):
     src.write_text(text, encoding="utf-8")
     out = run_script("parse_cv_history.py", src, tmp_path / "out", "--today", TODAY)
     assert any("more than one role is marked present" in w.lower() for w in out["warnings"])
+
+
+def test_escaped_copy_gives_same_digest(tmp_path, history_txt):
+    src = tmp_path / "escaped.txt"
+    make_fixtures.make_escaped_history(history_txt, src)
+    raw = src.read_bytes()
+    assert raw.startswith(b"\xef\xbb\xbf") and b"\r\n" in raw and b"\\=\\= CONTACT" in raw
+    clean = run_script("parse_cv_history.py", history_txt, tmp_path / "clean", "--today", TODAY)
+    escaped = run_script("parse_cv_history.py", src, tmp_path / "escaped", "--today", TODAY)
+    for name in ("cv_digest.txt", "cv_history.json"):
+        assert (tmp_path / "escaped" / name).read_bytes() == (tmp_path / "clean" / name).read_bytes()
+    assert escaped["escapes_removed"] > 0
+    assert any("escaped characters" in w for w in escaped["warnings"])
+    assert clean["escapes_removed"] == 0
+    assert clean["warnings"] == []
 
 
 def test_empty_template_parses(tmp_path):

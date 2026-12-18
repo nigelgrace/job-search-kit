@@ -20,7 +20,8 @@ alts, skills_current and skills_other. "current_markers" counts the markers:
 0 means the record predates v0.5 and the user's latest CV is needed.
 
 Prints a short JSON summary with any warnings (unparseable dates, untagged
-bullets, missing contact details).
+bullets, missing contact details). "escapes_removed" counts Markdown backslashes
+taken out of the source: above 0 means the Doc was read with the wrong tool.
 """
 import argparse
 import datetime
@@ -43,6 +44,7 @@ BULLET = re.compile(r"^\s*[-•*–]\s+(.*)$")
 TAGS = re.compile(r"^\s*((?:\[[^\]]{1,30}\]\s*)+)(.*)$")
 ALSO = re.compile(r"^\s*also\s*:\s*(.*)$", re.I)
 CURRENT_MARK = re.compile(r"^\s*\[current\]\s*", re.I)
+MD_ESCAPE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!|=&<>~])")
 
 
 def yes(v):
@@ -82,6 +84,11 @@ def parse_date(s):
     return None
 
 
+def unescape_markdown(text):
+    """Undo the backslashes Drive's read tool adds: '\\== OTHER ==' -> '== OTHER =='. Returns (text, count)."""
+    return MD_ESCAPE.subn(r"\1", text)
+
+
 def clean_lines(text):
     for raw in text.replace("\r", "").split("\n"):
         line = raw.strip()
@@ -99,8 +106,8 @@ def main():
     args = ap.parse_args()
     today = datetime.date.fromisoformat(args.today) if args.today else datetime.date.today()
 
-    with open(args.source, encoding="utf-8", errors="replace") as fh:
-        text = fh.read()
+    with open(args.source, encoding="utf-8-sig", errors="replace") as fh:      # -sig drops a byte order mark
+        text, escapes_removed = unescape_markdown(fh.read())
 
     data = {"contact": {}, "profile": "", "profile_earlier": [], "skills": [], "skills_current": [],
             "skills_other": [], "qualifications": [], "qualifications_current": [], "education": [],
@@ -109,6 +116,8 @@ def main():
     skills_field = "skills"
     stray_also = 0
     warnings = []
+    if escapes_removed:
+        warnings.append("CV History was read with escaped characters; read it as a plain-text download next time.")
     section = None
     role = None
     in_bullets = False
@@ -365,7 +374,7 @@ def main():
                       "earlier_career_roles": [r["id"] for r in data["roles"] if r["earlier"]],
                       "current_markers": data["current_markers"],
                       "current_cv_bullets": sum(1 for r in data["roles"] for b in r["bullets"] if b["on_cv"]),
-                      "skills": len(data["skills"]), "warnings": warnings}, ensure_ascii=False))
+                      "skills": len(data["skills"]), "escapes_removed": escapes_removed, "warnings": warnings}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

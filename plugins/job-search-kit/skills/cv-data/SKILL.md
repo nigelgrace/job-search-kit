@@ -26,8 +26,8 @@ Small, specific changes go through this skill. A whole new CV goes through **job
 2. **Only record what the user says.** If they give a vague achievement ("I improved reporting"), ask once whether there's a number or concrete outcome. If not, record it as they said it. Don't embellish.
 3. Suggest one or more theme tags for each new bullet and let the user change them. Ask: "Is this on your current CV?" Yes adds the `[current]` marker (and puts it where it appears on the CV); No keeps it in the record only. Keep all existing `[current]` markers and `also:` lines exactly as they are.
 4. Back up the Doc (`shared/drive-workspace.md`), then make the change:
-   - **One line**: a Docs replace edit.
-   - **New role or several changes**: rewrite the Doc as a new version (same title) and move the old one to `Backups`.
+   - **One line**: a Docs replace edit, matching the line as it appears in the plain-text download.
+   - **New role or several changes**: build the new version from the plain-text download. Before uploading, check that the new text contains no `\=`, `\&`, `\[` or `\]`; if it does, remove those backslashes first. Save it as a new version (same title) and move the old one to `Backups`.
 5. **New job started**: add a new role block at the top with End `Present`, and ask whether the previous role's End should change from `Present` to a date, and whether the new role is on their current CV yet (`On current CV`).
 6. If the change shifts the user's field or level (a new kind of role), ask whether to update `Sectors and role types` and `Target job titles` in their Preferences too.
 7. Confirm what changed in one or two lines, with a link to the Doc.

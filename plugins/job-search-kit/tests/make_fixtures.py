@@ -1,4 +1,6 @@
-"""Build small sample Word files for the tests (no personal data)."""
+"""Build small sample files for the tests (no personal data)."""
+import re
+
 import docx
 from docx.enum.text import WD_TAB_ALIGNMENT
 from docx.shared import Pt, Cm
@@ -80,6 +82,15 @@ def letter_map(idx):
             "layout": {"gap": [{"proto": "body", "segments": [""]}],
                        "gap_after": ["header", "date", "recipient", "greeting", "closing"],
                        "gap_between_paragraphs": False, "signature_gaps": 2}}
+
+
+def make_escaped_history(source, path):
+    """A copy of a CV History text file as Drive's read tool returns it (Markdown backslashes),
+    with the byte order mark and CRLF line endings of a Windows text file."""
+    with open(source, encoding="utf-8") as fh:
+        text = re.sub(r"([=&\[\]_])", r"\\\1", fh.read())
+    with open(path, "w", encoding="utf-8-sig", newline="\r\n") as fh:
+        fh.write(text)
 
 
 def make_unfriendly_cv(path):

@@ -13,7 +13,7 @@ You need a Claude plan that allows plugins (Pro, Max, Team or Enterprise) and a 
 3. Find **job-search-kit** in that marketplace and install it.
 4. In a new chat, type **run job-search-setup** and follow the steps (about 15 to 20 minutes).
 
-New versions arrive through the marketplace: use **Check for updates**, or turn on **Sync automatically**.
+New versions arrive through the marketplace: use **Check for updates**, or turn on **Sync automatically**. After an update, Claude may show a notice that executable files or settings may have changed. That's normal after any update and nothing needs doing.
 
 **Using Claude Code?** Run `/plugin install job-search-kit --marketplace nigelgrace/job-search-kit`.
 

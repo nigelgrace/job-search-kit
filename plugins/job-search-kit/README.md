@@ -26,7 +26,7 @@ Then, for any job you want to apply for, say **tailor my CV for job 2** (or past
 3. Find **job-search-kit** in that marketplace and install it.
 4. If you've used an older job-search or cover-letter skill in Claude, or an earlier version of this kit, remove it first so they don't clash.
 
-**Updates:** new versions arrive through the marketplace. Use **Check for updates**, or turn on **Sync automatically**.
+**Updates:** new versions arrive through the marketplace. Use **Check for updates**, or turn on **Sync automatically**. After an update, Claude may show a notice that executable files or settings may have changed. That's normal after any update and nothing needs doing.
 
 **Sent the file instead?** In Claude, open **Customize**, then **Plugins**, click **Add**, then **Upload plugin**, and choose `job-search-kit.zip`.
 

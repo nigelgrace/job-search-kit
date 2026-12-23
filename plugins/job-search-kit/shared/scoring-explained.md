@@ -13,6 +13,10 @@ Use this wording, with the user's current numbers:
 > - **Level and pay ([15] points):** whether the seniority matches your recent roles and the advertised pay meets your minimum.
 >
 > Only jobs scoring **[70] or more** are shortlisted. As a guide: 85+ means you've done this job before, 70 to 84 is a credible application, and 55 to 69 would be a stretch.
+>
+> Two safeguards apply. A job that needs something essential you don't have, such as a named qualification, can't score more than 60. And a job needs a reasonable share of the experience points to be shortlisted ([60]% at a minimum score of [70]), so a good title and location can't make up for weak experience.
+
+The share is the minimum score minus 10.
 
 ### Ready-made weightings
 
@@ -25,7 +29,7 @@ Use this wording, with the user's current numbers:
 
 ### Scaling custom weights to 100 (largest remainder)
 
-Multiply each weight by 100 / total, keep the whole-number parts, then give 1 extra point to the parts with the largest fractions until the total is 100 (ties: in the order experience, title, location, level). Examples: 30/30/30/30 becomes 25/25/25/25; 10/10/10/5 becomes 29/29/28/14. The same rounding keeps each job's breakdown adding up to its total.
+Multiply each weight by 100 / total, keep the whole-number parts, then give 1 extra point to the parts with the largest fractions until the total is 100 (ties: in the order experience, title, location, level). Examples: 30/30/30/30 becomes 25/25/25/25; 10/10/10/5 becomes 29/29/28/14. `scripts/score_jobs.py` rounds each job's breakdown the same way, so it adds up to the job's total (always rounded down).
 
 ### A part set to 0
 

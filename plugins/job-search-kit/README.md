@@ -63,6 +63,7 @@ Everything is saved in a folder called **Job Search (Claude)** in your Google Dr
 | **I've applied for job 2** | Marks it Applied in your job log (also: "I got an interview for job 2", "rejected", "offer", "not interested") |
 | **what have I applied for** | A short list of your applications, grouped by where they stand |
 | **review my job log** | Go through your open jobs and update where each one stands |
+| **draft a follow-up for job 2** | A short message for you to send to an employer who hasn't replied. Say **I've followed up on job 2** once it's sent |
 | **tailor my CV for this job** (with the advert or a link) | A tailored CV for any other job |
 | **add my new CV** | Updates your current CV in your career record |
 | **run job-search-setup** | Set up, or change anything |
@@ -81,7 +82,7 @@ Say any of these and Claude goes straight to the right step:
 | A fact or achievement in your career record | **update my CV history: ...** |
 | Where results are emailed | **change my results email** |
 | How new chats are named | **change my chat names** |
-| How often you're offered a job log review, and whether Claude checks your emails for it | **change my job log review** |
+| How often you're offered a job log review, when follow-ups are suggested, and whether Claude checks your emails | **change my job log review** |
 
 ## Keeping your usage down
 
@@ -109,6 +110,12 @@ Your career record marks everything on your **current CV**: the profile, skills,
 ## How jobs are scored
 
 Every job gets a score out of 100, in four parts: **experience fit** (40 points: how much of what the advert asks for your career record shows, with recent experience and must-haves counting most), **job title** (25), **location and working pattern** (20) and **level and pay** (15). Only jobs scoring **70 or more** are shortlisted. As a guide, 85+ means you've done this job before, 70 to 84 is a credible application and 55 to 69 would be a stretch.
+
+Two safeguards apply:
+- **Something essential is missing**, such as a named qualification: the job can't score more than 60.
+- **Not enough matching experience**: a job also needs a fair share of the experience points (24 of 40 at the usual minimum score of 70), so a good title and location can't make up for weak experience. The share falls if you lower your minimum score.
+
+If more jobs pass than fit your shortlist, the email mentions the best of the rest, and they can come up again in your next search.
 
 Your email and job log show how each job's score was made up, so you can see what to adjust. Say **change my job scoring** to pick a ready-made weighting (Balanced, Experience first, Location matters most, Career step up), set your own, or change the minimum score.
 
@@ -149,10 +156,10 @@ Open **Job Search (Claude) › Preferences** in Google Drive and edit the text a
 
 **Job Search (Claude) › Job Search Log** has three tabs:
 - **Shortlisted**: every job you were sent, with its source, score, apply link and any tailored documents you asked for. The **Status** column (Applied, Interviewing, Rejected, Offer, Not interested) records where each one stands, with the date it changed. Say **I've applied for job 2** (or got an interview, rejected, offer, not interested) and Claude updates it for you, or type it in yourself. Jobs with a status are never shown again.
-
-**Reviewing your job log.** Once a week (you can change how often in your Preferences, or say **change my job log review**), Claude offers at the end of a search to go through your open jobs: the ones with no status yet, and those you've applied for or are interviewing for. You reply in one line, for example "1 applied, 3 rejected". If you agree, Claude also checks your Gmail for replies from those employers and suggests an update for each. It never replies to them or opens links, and nothing changes until you say so. You can skip it, and you'll be asked again after your next search. Say **review my job log** to do one at any time.
 - **Reviewed**: jobs that were checked but not shortlisted, with the reason.
 - **Runs**: one line per search, showing which sites were used and how many jobs each found.
+
+**Reviewing your job log.** Once a week (you can change how often in your Preferences, or say **change my job log review**), Claude offers at the end of a search to go through your open jobs: the ones with no status yet, and those you've applied for or are interviewing for. You reply in one line, for example "1 applied, 3 rejected". If you agree, Claude also checks your Gmail for replies from those employers and suggests an update for each. It never replies to them or opens links, and nothing changes until you say so. If you applied 21 or more days ago and there's no reply (you can change this too), Claude offers to write a short follow-up for you to send, keep waiting, or mark the job Rejected. You can skip the review, and you'll be asked again after your next search. Say **review my job log** to do one at any time.
 
 ## Privacy
 
@@ -170,7 +177,7 @@ Open **Job Search (Claude) › Preferences** in Google Drive and edit the text a
 | No email arrived | Check spam, then the "Recipient email" line in your Preferences. |
 | "Your job log wasn't updated" | Your Google Sheets connection may have expired. Reconnect it in Claude's settings under Connectors. |
 | A site "wasn't searched" | The email says why and what to do: usually reconnect it, run from the desktop app, or try again next time. |
-| Too few jobs | Lower "Score threshold", widen "Maximum commute", add search keywords, or add another site. |
+| Too few jobs | Check the "ruled out by your preferences" line in your results email to see which setting removes most. Lower "Score threshold" (this also lowers the experience a job needs), widen "Maximum commute", add search keywords, or add another site. |
 | Jobs aren't a good fit | Raise "Score threshold", tighten "Target job titles", and check your CV History has your recent achievements. |
 | "I need your latest CV" | Your career record doesn't mark your current CV yet (records from before version 0.5). Attach your latest CV and Claude will mark it. |
 | A tailored CV is longer than mine | Claude flags it and shortens the reworded bullets. Ask for "keep it to [n] pages" if you want it shorter still. |

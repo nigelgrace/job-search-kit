@@ -2,7 +2,7 @@
 
 The user's own CV file becomes the template. Every later CV and cover letter is built by cloning that file's paragraphs and replacing only the text, so fonts, sizes, bullets, lines, spacing, margins and tables stay exactly as they designed them.
 
-Scripts (plugin `scripts/` folder; run with `python3 -I`):
+Scripts (plugin `scripts/` folder; run with `python3 -I`, or `py -I` or `python -I` if `python3` isn't found):
 - `analyse_docx.py FILE.docx --out analysis.json`: lists every top-level element with its index, style, formatting groups, bullets, spacing, tab stops and warnings.
 - `build_docx.py --slim FILE.docx`: shrinks the file without changing how it looks (removes unused style definitions and Word's tracking data). **Always slim the template before saving it**: every later upload is built from it, and smaller files cost far less to upload.
 - `make_documents.py --workdir WORK --sample`: test build of a CV and a cover letter from the user's real record, with page-1 images.

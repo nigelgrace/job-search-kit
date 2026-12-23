@@ -30,43 +30,46 @@ In the `Job Search (Claude)` folder, with three tabs. Row 1 holds the headers.
 | V | Search label | The search's date and time, `YYYY-MM-DD HH:MM`, exactly as written in that search's `Runs` column A. `Manual` for rows added for a pasted advert or link |
 | W | Job number | The job's number in that search's email (1, 2, 3). Blank for manual rows |
 | X | Status date | `YYYY-MM-DD`, written with the Status by the `job-tracker` skill. Blank if the Status was typed by hand |
+| Y | Follow-up date | `YYYY-MM-DD`: the last time the user followed up on an application, or chose to keep waiting (`status-review.md`). Blank otherwise |
 
 ## Tab `Reviewed` (considered but not shortlisted)
 
-A Date found · B Job title · C Company · D Location · E Source · F Date posted · G Match score (blank if not scored) · H Reason (short: "Below threshold (62)", "Excluded company", "Too many office days (4)", "Posted 21 days ago", "Not a close match on title or level", "Salary below minimum") · I Apply link · J Job key · K Score breakdown (blank if not scored)
+A Date found · B Job title · C Company · D Location · E Source · F Date posted · G Match score (blank if not scored) · H Reason (short: "Below threshold (62)", "Not enough matching experience (18/40)", "Passed, but over your shortlist size (78)", "Not read this time", "Excluded company", "Too many office days (4)", "Posted 21 days ago", "Not a close match on title or level", "Salary below minimum") · I Apply link · J Job key (blank for "Passed, but over your shortlist size" and "Not read this time") · K Score breakdown (blank if not scored)
 
 Duplicates within a run and jobs already in the log are not written again.
 
 ## Tab `Runs` (one row per run)
 
-A Run date and time (`YYYY-MM-DD HH:MM`, the user's local time; a search's label in `Shortlisted` column V) · B Run type (Search / Test run / Manual / Review) · C Sources attempted · D Sources failed ("name: code and reason") · E Searches made · F Jobs found per source ("Indeed 64; Reed 23") · G After duplicates removed · H Excluded by rules · I Scored · J Shortlisted · K Files folder link · L Email sent (Yes/No) · M Notes · N Last row used in Shortlisted · O Last row used in Reviewed
+A Run date and time (`YYYY-MM-DD HH:MM`, the user's local time; a search's label in `Shortlisted` column V) · B Run type (Search / Test run / Manual / Review) · C Sources attempted · D Sources failed ("name: code and reason") · E Searches made · F Jobs found per source ("Indeed 64; Reed 23": the results actually returned, never a guess from the page size) · G After duplicates removed · H Excluded by rules · I Scored · J Shortlisted · K Files folder link · L Email sent (Yes/No) · M Notes (always include the towns searched: "Towns: York, Leeds, Harrogate, remote", and any search that failed and worked on a retry) · N Last row used in Shortlisted · O Last row used in Reviewed
 
 Columns N and O let the next run read only recent rows. Every run writes them, including `Manual` runs: take the last row from the append result of this run's `Shortlisted` and `Reviewed` writes. If this run wrote no rows to a tab, copy that column from the previous `Runs` row.
 
 A `Review` row (`status-review.md`) records a job log review: A the date and time, B `Review`, M a short note, N and O copied from the previous row, everything else blank. The latest `Review` row decides when the next review is offered. "My last search" ignores `Review` and `Manual` rows (`finding-the-job.md`).
 
-## Logs from earlier versions
+## Missing headers
 
-Before the first write of a run, read row 1 of each tab (one call each, or one batch). Any header listed above that is missing at the end of a tab (`Score breakdown` in Shortlisted column R and Reviewed column K; `ATS coverage` in Shortlisted column S; `Source job ID` in Shortlisted column T; `Suggested bullet order` in Shortlisted column U; `Search label`, `Job number` and `Status date` in Shortlisted columns V, W and X; `Last row used in Shortlisted` and `Last row used in Reviewed` in Runs columns N and O) is written into row 1 first. Never move or overwrite existing columns: the user's Status entries stay where they are.
+Before the first write of a run, read row 1 of each tab (one call each, or one batch). If any header listed above is missing, read `log-upgrades.md` and add it first. Never move or overwrite existing columns: the user's Status entries stay where they are.
 
 ## Job key
 
-`company | job title | first word of the town`, all lower case, punctuation removed, spaces collapsed: `acme group | head of fpa | birmingham`. Agency with no employer: `agency:[agency name] | ...`.
+`company | job title | first word of the town` ("burton" for Burton-on-Trent), all lower case, punctuation and "Ltd", "Limited", "plc" and "LLP" removed, spaces collapsed: `acme group | head of fpa | birmingham`. Agency with no employer: `agency:[agency name] | ...`.
 
-Two listings are the same job when the keys match, or the company matches and the titles differ only by filler ("Senior", "UK", a reference number) in the same town.
+Two listings are the same job when the keys match, or the company matches and the titles differ only by filler ("Senior", "UK", a reference number) in the same town. The script compares the full company, title and location columns where it can, so keys written by earlier versions still match.
 
-## Reading the log at the start of a run (keep it small)
+## Reading the log at the start of a run
 
-1. Read the `Runs` tab (it is short). Find the earliest run within `Hide previously seen jobs for (days)` and take the `Reviewed` last-row figure from the run before it: recent `Reviewed` rows start after that row.
-2. Read `Shortlisted!P2:Q` (keys and statuses, all rows) and `Shortlisted!A2:A` (dates).
-3. Read `Reviewed!J[start]:J` (recent keys only). If the row figures are missing, read `Reviewed!A2:A` and `Reviewed!J2:J`.
+1. Read the `Runs` tab with the Sheets get-values tool (it is short).
+2. Get the jobs already seen, in the way that suits this Claude app. Look at how the `Preferences` download arrived:
+   - **Saved as a file**: download the log with the Drive download tool (`exportMimeType: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`) and copy it to `WORK/job-log.xlsx`. Don't open or print it: the filter script reads it and applies the rules below.
+   - **Returned as text in the chat**: don't download the log, because it would fill the chat. Read `Shortlisted!P2:Q` and `Shortlisted!A2:A`, and `Reviewed!J[start]:J`, where [start] follows the `Reviewed` last-row figure of the last run before the hide period (if there's no figure, read `Reviewed!A2:A` and `Reviewed!J2:J`). Write the keys that are still hidden to `WORK/seen.txt`, one per line, with the file-writing tool.
 
-Never read whole tabs.
+Never read whole tabs into the chat.
 
 ## Repeat-run rules
 
 - Status Applied, Interviewing, Rejected, Offer or Not interested: always skip.
 - Any other key seen within the hide period (either tab): skip.
+- `Reviewed` rows with a blank key never hide a job: those jobs passed, or were never read, so they can be shortlisted later. A job may appear there more than once.
 - Older than that: allow again (it may be a repost). If shortlisted again, add a new row.
 
 ## Writing
@@ -77,7 +80,7 @@ Append all rows for a tab in **one** call each: `Shortlisted!A1`, `Reviewed!A1`,
 
 Every `Shortlisted` row a search writes carries the search's label (column V, the same value as its `Runs` column A) and the job's number in the email (column W). "Job 2 from my last search" is the row with that search's label and job number 2, wherever it sits in the sheet, so sorting, filtering or manual rows added in between never change it. `shared/finding-the-job.md` uses this.
 
-Rows are still written in the email's numbering order (job 1 first). Rows from before version 0.6.0 have no label: for those searches, job [n] is the n-th row after the previous `Runs` row's "Last row used in Shortlisted" (column N), up to that search's own value.
+Rows are still written in the email's numbering order (job 1 first). If no row has a search's label, see `log-upgrades.md`.
 
 ## Updating a row when documents are made later
 
@@ -87,5 +90,5 @@ A tailored CV or cover letter for a job not in the log (a pasted advert or link)
 
 ## Updating the Status from chat
 
-In job rows, the `job-tracker` skill writes only columns Q (Status) and X (Status date), as two single-cell writes (never the range Q:X). Its only other writes are missing header cells in row 1 ("Logs from earlier versions" above), and one `Runs` row for a job log review (`status-review.md`), which uses the same Status writes.
+In job rows, the `job-tracker` skill writes only columns Q (Status), X (Status date) and Y (Follow-up date), as single-cell writes (never the range Q:X). Its only other writes are missing header cells in row 1 ("Missing headers" above), and one `Runs` row for a job log review (`status-review.md`), which uses the same Status writes.
 

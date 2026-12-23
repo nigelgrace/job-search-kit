@@ -23,7 +23,7 @@ Follow `shared/finding-the-job.md`: a pasted advert or link, or a job from a pas
 
 ## 3. Match
 
-Read `Preferences` for spelling and file settings. Build the job's fit map, including its 10 to 15 ATS key terms, and score it (`shared/scoring.md`, Stage 3). If the fit is weak (under about 55) or there's a deal-breaker, say so honestly in one or two lines, and carry on unless the user stops you. If the CV map has no `ats_checked`, add the layout note from `shared/email-tailored.md` to your reply.
+Read `Preferences` for spelling and file settings. Build the job's fit map, including its 10 to 15 ATS key terms, and score it with the script (`shared/scoring.md`, Stage 3; save Preferences in the work folder as `preferences.txt` first). Ignore the shortlist result: the user has already chosen this job. If the fit is weak (under about 55) or there's a deal-breaker, say so honestly in one or two lines, and carry on unless the user stops you. If the CV map has no `ats_checked`, add the layout note from `shared/email-tailored.md` to your reply.
 
 ## 4. Build
 

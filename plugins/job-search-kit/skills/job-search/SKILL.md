@@ -45,7 +45,7 @@ Follow `shared/connector-check.md` (Drive, Sheets and Gmail are required; Docs o
 
 ## Stage 2: prepare once
 
-1. Download the `Preferences` doc as plain text (`shared/drive-workspace.md`, "Reading"), read it and check it (`shared/preferences-format.md`). Stop with clear instructions only if a required setting is missing or no source is enabled. Then, if this search is the first request in the chat, name the chat from `Chat name for job searches` (`shared/chat-names.md`).
+1. Download the `Preferences` doc as plain text (`shared/drive-workspace.md`, "Reading"), save it in the work folder as `preferences.txt`, read it and check it (`shared/preferences-format.md`). Stop with clear instructions only if a required setting is missing or no source is enabled. Then, if this search is the first request in the chat, name the chat from `Chat name for job searches` (`shared/chat-names.md`).
 2. Download `CV History` as plain text in the same way and run `parse_cv_history.py` on it (`shared/prepare-once.md`, career record only: skip the template and maps). Read the digest.
    - **No current-CV markers** (`current_markers` is 0): **stop before searching.** Follow "Current CV markers missing" in `shared/cv-history-format.md`: ask for the latest CV, mark CV History, and only then carry on with the search.
    - No roles at all: stop and point to job-search-setup (CVs).
@@ -58,9 +58,9 @@ Follow `shared/sources-run.md`: plan the searches within the cap, read results c
 
 ## Stage 4: filter, match and score
 
-Follow `shared/scoring.md`: candidate profile, hard exclusions, quick triage, then a fit map and score for the best candidates only. Shortlist at or above the threshold, up to the shortlist size. Be strict; fewer is fine. ATS key terms are **not** listed during a search; that happens when the user asks for a tailored CV.
+Follow `shared/scoring.md`: candidate profile, hard exclusions (by script), quick triage, then a fit map and grades for the best candidates only, scored by the script. Shortlist the jobs it marks. Be strict; fewer is fine. ATS key terms are **not** listed during a search; that happens when the user asks for a tailored CV.
 
-In a test run, apply the 55-point fallback before deciding nothing was shortlisted.
+In a test run, score with `--test`, so the 55-point fallback applies before deciding nothing was shortlisted.
 
 Number the shortlisted jobs 1, 2, 3 in score order (highest first). Keep each job's source ID where the source gives one (for example Indeed's job ID). For each shortlisted job, note any **suggested bullet order** from its fit map (`shared/scoring.md`, "What the fit map feeds"): up to two current-CV bullets per role worth moving to the top for this job.
 
@@ -70,7 +70,7 @@ Send the email as `shared/email-format.md` describes, with the jobs numbered and
 
 ## Stage 6: log
 
-Append to `Shortlisted` (in the same order as the email numbering, with `CV file` and `Cover letter file` set to "Not made", the source job ID in column T, any suggested bullet order in column U, this search's label in column V and the job's number in column W), `Reviewed` and `Runs`. The label is the run's start time as `YYYY-MM-DD HH:MM`, written identically in `Runs` column A. One call per tab (`shared/log-sheet.md`).
+Append to `Shortlisted` (in the same order as the email numbering, with `CV file` and `Cover letter file` set to "Not made", the source job ID in column T, any suggested bullet order in column U, this search's label in column V and the job's number in column W), `Reviewed` and `Runs`. In `Reviewed`, leave the Job key blank for jobs marked "Passed, but over your shortlist size" or "Not read this time", so they can come back. The label is the run's start time as `YYYY-MM-DD HH:MM`, written identically in `Runs` column A. One call per tab (`shared/log-sheet.md`).
 
 ## Stage 7: finish in chat
 
@@ -79,7 +79,7 @@ Keep it short:
 - "I've emailed the details to [address]."
 - One line: "Say **tailor my CV for job 2** (or any number) or **write a cover letter for job 2** when you want one."
 - One line: "Tip: for each tailored CV, and for your next search, start a new chat. It uses less of your Claude allowance, and your log keeps track, so a new chat can still find job 2."
-- Any source problem in one line each, with the fix, and any sign-in offer (`sources-run.md`).
+- Any source problem in one line each, with the fix, and any sign-in offer (`source-problems.md`).
 - Then the guidance in `shared/after-run-guide.md` (full table after a test run or the first full run; one line after that).
 
 After a test run, add: "Want to see a tailored CV for this job? Say **tailor my CV for job 1**."

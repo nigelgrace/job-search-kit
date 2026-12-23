@@ -48,6 +48,7 @@ Blank template: `templates/Preferences.txt`. Setup uploads it as the Google Doc 
 | Chat name for job searches | Job Search {date} | No | Up to 60 characters once filled in, or `Off`. Placeholder `{date}`. See `chat-names.md`. |
 | Chat name for tailored CVs | CV - {company} - {job title} | No | Up to 60 characters once filled in, or `Off`. Placeholders `{company}`, `{job title}`, `{date}`. |
 | Review open jobs every (days) | 7 | No | 1 to 90, or `Off` (no review offered after a search). See `status-review.md`. |
+| Suggest a follow-up after (days) | 21 | No | 7 to 90, or `Off` (no follow-ups suggested in a review). See `status-review.md`. |
 | Check my emails for job updates | blank | No | Yes/No. Blank: asked at the next review (`status-review.md`). |
 | Job sources | none | At least one enabled, for a search run | See `sources-run.md`. |
 

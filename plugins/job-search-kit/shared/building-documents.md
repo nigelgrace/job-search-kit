@@ -70,7 +70,7 @@ python3 -I scripts/make_documents.py --workdir WORK --jobs WORK/jobs.json \
     --target-pages [CV target pages] --max-pages [CV maximum pages] [--pdf]
 ```
 
-Add `--pdf` only if `Create PDF copies` is Yes. In full mode the script never trims; it compares the page count with the current CV's (from the `Current CV:` line in CV History, for example "2 pages", or `current_pages` in the job).
+If `python3` isn't found, use `py` or `python` (`prepare-once.md`). Add `--pdf` only if `Create PDF copies` is Yes. In full mode the script never trims; it compares the page count with the current CV's (from the `Current CV:` line in CV History, for example "2 pages", or `current_pages` in the job).
 
 ## Read the summary and fix once
 

@@ -49,7 +49,7 @@ Help: Yes to hide jobs posted by recruitment agencies that don't name the employ
 Exclude agency listings: No
 
 == SHORTLIST AND SCORING ==
-Help: Most jobs to shortlist per run (1 to 10). Fewer are sent if not enough are strong matches. Each one takes time to prepare, so 3 to 5 works best.
+Help: Most jobs to shortlist per run (1 to 10). Fewer are sent if not enough are strong matches. 3 to 5 works best.
 Shortlist size: 5
 Help: Lowest score (0 to 100) a job needs to be shortlisted.
 Score threshold: 70
@@ -58,7 +58,7 @@ Weight - experience fit: 40
 Weight - job title match: 25
 Weight - location and work pattern: 20
 Weight - seniority and salary: 15
-Help: Days to keep hiding jobs you've already been shown. Jobs you mark as applied, rejected, offer or not interested in your log are always hidden.
+Help: Days to keep hiding jobs you've already been shown. Jobs you mark as applied, interviewing, rejected, offer or not interested in your log are always hidden.
 Hide previously seen jobs for (days): 30
 
 == SEARCH LIMITS ==
@@ -87,6 +87,8 @@ Chat name for tailored CVs: CV - {company} - {job title}
 == JOB LOG REVIEW ==
 Help: How often Claude offers to go through your open jobs after a search, in days. Write Off to stop the offer (you can still say "review my job log").
 Review open jobs every (days): 7
+Help: During a job log review, Claude points out applications with no reply after this many days (7 to 90) and offers to write a follow-up for you to send. Write Off to stop this.
+Suggest a follow-up after (days): 21
 Help: Yes lets Claude look in your Gmail for messages from employers about the jobs in your log, and suggest a status. It never replies, opens links or changes anything without asking you. Leave blank to be asked at your first review.
 Check my emails for job updates:
 

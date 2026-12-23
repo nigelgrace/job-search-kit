@@ -14,9 +14,9 @@ Keep it short enough to read on a phone: the whole email should rarely pass 450 
 
 ### Body, in this order
 
-1. **Source problems** (only if any): each message from `sources-run.md`, then any sign-in offer.
+1. **Source problems** (only if any): each message from `source-problems.md`, then any sign-in offer.
 2. **Preference fixes** (only if any): "Fixed in your preferences for this run: ..."
-3. **Summary**: "Searched [sources]: [x] jobs found, [n] shortlisted at [threshold]+." Then: "This search doesn't make CVs or cover letters automatically. Ask for them in Claude for any job you want to apply for (see below)."
+3. **Summary**: "Searched [sources]: [x] jobs found, [n] shortlisted at [threshold]+." Then, if any were ruled out: "[n] ruled out by your preferences: [the three biggest reasons with counts, then 'other']. Details are in your job log." Then the coverage line from `sources-run.md`. Then: "This search doesn't make CVs or cover letters automatically. Ask for them in Claude for any job you want to apply for (see below)."
 4. **Each shortlisted job**, numbered in score order (1 = highest):
    - **[n]. [Job title] at [Company]** (the title links to the apply page) · [score]/100
    - The score breakdown line, for example `Experience 34/40 · Title 25/25 · Location 14/20 · Level and pay 11/15`
@@ -29,7 +29,7 @@ Keep it short enough to read on a phone: the whole email should rarely pass 450 
    - **Want a tailored CV or cover letter for this job?** "In Claude, say **tailor my CV for job [n] from my last search** (or **write a cover letter for job [n]**). You can also paste the advert or its link with **tailor my CV for this job**."
    - **Apply here:** the full link.
 5. **Your job log**: one line with its link.
-6. **Near misses** (up to 3): title at company, score, the main reason it fell short, link, and its score breakdown line.
+6. **Near misses** (up to 3): title at company, score, the main reason it fell short, link, and its score breakdown line. Jobs that passed but didn't fit the shortlist come first, as "Also passed: 78/100", followed by: "These can come up again in your next search. To see more at once, say **update my search preferences** and raise your shortlist size."
 7. **Test run only**: "This was a test search with one job. Say **tailor my CV for job 1** to see a tailored CV for it. To change anything, reply in Claude with what you'd like changed, for example **change my job scoring** or **update my search preferences**."
 
 ### No strong matches
